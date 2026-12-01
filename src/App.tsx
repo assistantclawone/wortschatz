@@ -17,6 +17,8 @@ import { useT, setText, homeText } from './lib/i18n'
 import type { HomeKey } from './lib/i18n'
 import { examText } from './lib/i18n'
 import type { ExamKey } from './lib/i18n'
+import { priceText } from './lib/i18n'
+import type { PriceKey } from './lib/i18n'
 import { verifyCode } from './lib/codes'
 import { submitFeedback, feedbackAsText, loadFeedback } from './lib/feedback'
 import { isAdmin, createCodes, listCodes, extendCode, setCodeStatus, createOrg, orgOverview, codesAsText } from './lib/admin'
@@ -1535,6 +1537,7 @@ function Stats({ cards, settings, onBack }: {
 /** Preisseite: Free-Stufe, Pro-Abo pro Sprache, Berufsfeld-Pakete, B2B.
  *  Vorgaben N (64–74): kein Scheinkauf, keine Fake-Verknappung, A1+A2 bleiben gratis. */
 function PricingView({ settings, user, onBack }: {
+  const pr = (k: PriceKey) => priceText(settings.native, k)
   settings: Settings; user: User | null; onBack: () => void
 }) {
   const [tab, setTab] = useState<'privat' | 'firma'>('privat')
@@ -1566,8 +1569,8 @@ function PricingView({ settings, user, onBack }: {
       {tab === 'privat' && (
         <>
           <div className="card">
-            <h2 style={{ fontSize: 17 }}>Gratis</h2>
-            <p className="subtle" style={{ fontSize: 14 }}>Für immer, ohne Konto möglich.</p>
+            <h2 style={{ fontSize: 17 }}>{pr('free')}</h2>
+            <p className="subtle" style={{ fontSize: 14 }}>{pr('freeHint')}</p>
             <ul style={{ marginTop: 12, paddingLeft: 20, lineHeight: 1.9 }}>
               {FREE_INCLUDES.map(x => <li key={x}>{x}</li>)}
             </ul>
@@ -1577,7 +1580,7 @@ function PricingView({ settings, user, onBack }: {
           </div>
 
           <div className="card">
-            <h2 style={{ fontSize: 17 }}>Pro — Deutsch</h2>
+            <h2 style={{ fontSize: 17 }}>{pr('proTitle')}</h2>
             <p className="subtle" style={{ fontSize: 14 }}>
               Preis gilt pro Lernsprache. Jede weitere Sprache ist ein eigenes Abo.
             </p>
@@ -1614,14 +1617,14 @@ function PricingView({ settings, user, onBack }: {
               Jahresabo gegenüber 12 Monatsraten: {formatCHF(saved)} günstiger.
             </p>
 
-            <h3 style={{ fontSize: 15, marginTop: 22 }}>In Pro enthalten</h3>
+            <h3 style={{ fontSize: 15, marginTop: 22 }}>{pr('proIncludes')}</h3>
             <ul style={{ marginTop: 8, paddingLeft: 20, lineHeight: 1.9 }}>
               {PRO_INCLUDES.map(x => <li key={x}>{x}</li>)}
             </ul>
           </div>
 
           <div className="card">
-            <h2 style={{ fontSize: 17 }}>Berufsfeld-Pakete</h2>
+            <h2 style={{ fontSize: 17 }}>{pr('fieldPacks')}</h2>
             <p className="subtle" style={{ fontSize: 14 }}>
               {priceLabel(PRICE_FIELD_PACK)} pro Sprache und Branche. Einzeln kaufbar, ohne Abo.
             </p>
@@ -1642,7 +1645,7 @@ function PricingView({ settings, user, onBack }: {
           </div>
 
           <div className="card">
-            <h2 style={{ fontSize: 17 }}>Alle Sprachen</h2>
+            <h2 style={{ fontSize: 17 }}>{pr('allLanguages')}</h2>
             <p className="subtle" style={{ fontSize: 14 }}>
               {PRICE_BUNDLE.title} für {priceLabel(PRICE_BUNDLE.price)} im Jahr — {PRICE_BUNDLE.note}.
             </p>
@@ -1652,12 +1655,12 @@ function PricingView({ settings, user, onBack }: {
           </div>
 
           <div className="card">
-            <h2 style={{ fontSize: 17 }}>Bezahlen</h2>
+            <h2 style={{ fontSize: 17 }}>{pr('pay')}</h2>
             <div className="chips" style={{ marginTop: 10 }}>
               {PAYMENT_METHODS.map(m => (
                 <span key={m} className="chip" style={{ background: 'var(--surface-2)' }}>{m}</span>
               ))}
-              <span className="chip" style={{ background: 'var(--surface-2)' }}>Rechnung (Betriebe)</span>
+              <span className="chip" style={{ background: 'var(--surface-2)' }}>{pr('invoice')}</span>
             </div>
             <p className="subtle" style={{ fontSize: 13, marginTop: 14 }}>
               {openPack
@@ -1676,7 +1679,7 @@ function PricingView({ settings, user, onBack }: {
       {tab === 'firma' && (
         <>
           <div className="card">
-            <h2 style={{ fontSize: 17 }}>Firmenlizenzen</h2>
+            <h2 style={{ fontSize: 17 }}>{pr('company')}</h2>
             <p className="subtle" style={{ fontSize: 14 }}>
               Sitzlizenzen ab 10 Sitzen, Jahresrechnung. Gedacht für Integrationsbetriebe,
               Spitäler, Gastro-Ketten und Temporärfirmen.

@@ -484,3 +484,76 @@ const EXAM_I18N: Record<string, Record<ExamKey, string>> = {
 export function examText(lang: string, k: ExamKey): string {
   return (EXAM_I18N[lang] || examEn)[k] || examEn[k]
 }
+
+/* --- Preise ----------------------------------------------------------------- */
+export type PriceKey = 'prices' | 'free' | 'freeHint' | 'proTitle' | 'proIncludes' | 'fieldPacks' | 'allLanguages' | 'pay' | 'invoice' | 'company' | 'seats' | 'companyGets'
+
+const prDe: Record<PriceKey, string> = {
+  prices: 'Preise', free: 'Gratis', freeHint: 'Für immer, ohne Konto möglich.', proTitle: 'Pro — Deutsch',
+  proIncludes: 'In Pro enthalten', fieldPacks: 'Berufsfeld-Pakete', allLanguages: 'Alle Sprachen',
+  pay: 'Bezahlen', invoice: 'Rechnung (Betriebe)', company: 'Firmenlizenzen', seats: 'Sitze',
+  companyGets: 'Was Betriebe bekommen',
+}
+const prEn: Record<PriceKey, string> = {
+  prices: 'Prices', free: 'Free', freeHint: 'Forever, no account needed.', proTitle: 'Pro — German',
+  proIncludes: 'Included in Pro', fieldPacks: 'Job-field packs', allLanguages: 'All languages',
+  pay: 'Pay', invoice: 'Invoice (companies)', company: 'Company licences', seats: 'Seats',
+  companyGets: 'What companies get',
+}
+const prEs: Record<PriceKey, string> = {
+  prices: 'Precios', free: 'Gratis', freeHint: 'Para siempre, sin cuenta.', proTitle: 'Pro — Alemán',
+  proIncludes: 'Incluido en Pro', fieldPacks: 'Paquetes profesionales', allLanguages: 'Todos los idiomas',
+  pay: 'Pagar', invoice: 'Factura (empresas)', company: 'Licencias de empresa', seats: 'Puestos',
+  companyGets: 'Qué reciben las empresas',
+}
+const prIt: Record<PriceKey, string> = {
+  prices: 'Prezzi', free: 'Gratis', freeHint: 'Per sempre, senza account.', proTitle: 'Pro — Tedesco',
+  proIncludes: 'Incluso in Pro', fieldPacks: 'Pacchetti professionali', allLanguages: 'Tutte le lingue',
+  pay: 'Paga', invoice: 'Fattura (aziende)', company: 'Licenze aziendali', seats: 'Posti',
+  companyGets: 'Cosa ricevono le aziende',
+}
+const prPt: Record<PriceKey, string> = {
+  prices: 'Preços', free: 'Grátis', freeHint: 'Para sempre, sem conta.', proTitle: 'Pro — Alemão',
+  proIncludes: 'Incluído no Pro', fieldPacks: 'Pacotes profissionais', allLanguages: 'Todos os idiomas',
+  pay: 'Pagar', invoice: 'Fatura (empresas)', company: 'Licenças de empresa', seats: 'Lugares',
+  companyGets: 'O que as empresas recebem',
+}
+const prTr: Record<PriceKey, string> = {
+  prices: 'Fiyatlar', free: 'Ücretsiz', freeHint: 'Sonsuza kadar, hesapsız.', proTitle: 'Pro — Almanca',
+  proIncludes: 'Pro içinde', fieldPacks: 'Meslek paketleri', allLanguages: 'Tüm diller',
+  pay: 'Öde', invoice: 'Fatura (şirketler)', company: 'Şirket lisansları', seats: 'Koltuk',
+  companyGets: 'Şirketler ne alır',
+}
+const prAr: Record<PriceKey, string> = {
+  prices: 'الأسعار', free: 'مجاناً', freeHint: 'للأبد، دون حساب.', proTitle: 'برو — الألمانية',
+  proIncludes: 'متضمن في برو', fieldPacks: 'حزم مهنية', allLanguages: 'جميع اللغات',
+  pay: 'ادفع', invoice: 'فاتورة (الشركات)', company: 'تراخيص الشركات', seats: 'مقاعد',
+  companyGets: 'ما تحصل عليه الشركات',
+}
+const prRu: Record<PriceKey, string> = {
+  prices: 'Цены', free: 'Бесплатно', freeHint: 'Навсегда, без аккаунта.', proTitle: 'Pro — немецкий',
+  proIncludes: 'Входит в Pro', fieldPacks: 'Профессиональные пакеты', allLanguages: 'Все языки',
+  pay: 'Оплатить', invoice: 'Счёт (компании)', company: 'Лицензии для компаний', seats: 'Места',
+  companyGets: 'Что получают компании',
+}
+const prPl: Record<PriceKey, string> = {
+  prices: 'Ceny', free: 'Bezpłatnie', freeHint: 'Na zawsze, bez konta.', proTitle: 'Pro — niemiecki',
+  proIncludes: 'W cenie Pro', fieldPacks: 'Pakiety branżowe', allLanguages: 'Wszystkie języki',
+  pay: 'Zapłać', invoice: 'Faktura (firmy)', company: 'Licencje firmowe', seats: 'Miejsca',
+  companyGets: 'Co otrzymują firmy',
+}
+const prUk: Record<PriceKey, string> = {
+  prices: 'Ціни', free: 'Безкоштовно', freeHint: 'Назавжди, без акаунта.', proTitle: 'Pro — німецька',
+  proIncludes: 'Входить у Pro', fieldPacks: 'Професійні пакети', allLanguages: 'Усі мови',
+  pay: 'Сплатити', invoice: 'Рахунок (компанії)', company: 'Ліцензії для компаній', seats: 'Місця',
+  companyGets: 'Що отримують компанії',
+}
+
+const PRICE_I18N: Record<string, Record<PriceKey, string>> = {
+  de: prDe, en: prEn, es: prEs, it: prIt, pt: prPt, tr: prTr,
+  ar: prAr, ru: prRu, pl: prPl, uk: prUk,
+}
+
+export function priceText(lang: string, k: PriceKey): string {
+  return (PRICE_I18N[lang] || prEn)[k] || prEn[k]
+}
