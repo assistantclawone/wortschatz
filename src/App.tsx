@@ -13,7 +13,7 @@ import {
 } from './lib/storage'
 import type { User, DailyCounter } from './lib/storage'
 import { ALL_WORDS, BY_ID, LEVELS, levelIndex } from './data'
-import { useT } from './lib/i18n'
+import { useT, setText } from './lib/i18n'
 import { submitFeedback, feedbackAsText, loadFeedback } from './lib/feedback'
 import { isAdmin, createCodes, listCodes, extendCode, setCodeStatus, createOrg, orgOverview, codesAsText } from './lib/admin'
 import {
@@ -1715,6 +1715,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
   settings: Settings; patch: (p: Partial<Settings>) => void
   user: User | null; setUser: (u: User | null) => void; onBack: () => void
 }) {
+  const s = (k: Parameters<typeof setText>[1]) => setText(settings.native, k)
   const [advanced, setAdvanced] = useState(false)
   const [codeInput, setCodeInput] = useState('')
   const [codeMsg, setCodeMsg] = useState('')
@@ -1735,7 +1736,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         <h2>Einstellungen</h2>
 
         <div className="field">
-          <label>Muttersprache</label>
+          <label>{s('nativeLang')}</label>
           <select className="select" value={settings.native} onChange={e => patch({ native: e.target.value })}>
             {LANGS.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
           </select>
@@ -1755,7 +1756,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         </div>
 
         <div className="field">
-          <label>Bewertung</label>
+          <label>{s('grading')}</label>
           <div className="chips">
             <button className={`chip ${settings.evalMode === 'einfach' ? 'on' : 'off'}`}
               onClick={() => patch({ evalMode: 'einfach' })}>Einfach (Richtig/Falsch)</button>
@@ -1765,7 +1766,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         </div>
 
         <div className="field">
-          <label>Kartentyp</label>
+          <label>{s('cardType')}</label>
           <div className="chips">
             <button className={`chip ${settings.cardTypes === 'wort' ? 'on' : 'off'}`}
               onClick={() => patch({ cardTypes: 'wort' })}>Nur Wörter</button>
@@ -1777,7 +1778,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         </div>
 
         <div className="field">
-          <label>Lernrichtung</label>
+          <label>{s('direction')}</label>
           <div className="chips">
             <button className={`chip ${settings.direction === 'rezeptiv' ? 'on' : 'off'}`}
               onClick={() => patch({ direction: 'rezeptiv' })}>Nur verstehen</button>
@@ -1789,7 +1790,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         </div>
 
         <div className="field">
-          <label>Reihenfolge</label>
+          <label>{s('order')}</label>
           <div className="chips">
             <button className={`chip ${settings.order === 'rank' ? 'on' : 'off'}`}
               onClick={() => patch({ order: 'rank' })}>Nach Häufigkeit</button>
@@ -1801,7 +1802,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           </p>
         </div>
 
-        <h3>Lebensbereiche</h3>
+        <h3>{s('lifeAreas')}</h3>
         <p className="subtle" style={{ fontSize: 13, marginBottom: 10 }}>
           Abwählen, was du nicht brauchst — diese Wörter kommen dann nicht.
         </p>
@@ -1812,7 +1813,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           ))}
         </div>
 
-        <h3>Region</h3>
+        <h3>{s('region')}</h3>
         <div className="chips">
           {(['CH', 'AT', 'DE', 'INT'] as const).map(r => (
             <button key={r} className={`chip ${settings.regions.includes(r) ? 'on' : 'off'}`}
@@ -1825,30 +1826,30 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         <h3>Sprache im Alltag</h3>
         <div className="switch-row">
           <div>
-            <div className="label">Slang</div>
+            <div className="label">{s('slang')}</div>
             <div className="desc">Umgangssprache aus CH, AT und DE</div>
           </div>
           <button className={`switch ${settings.slang ? 'on' : ''}`} onClick={() => patch({ slang: !settings.slang })} />
         </div>
         <div className="switch-row">
           <div>
-            <div className="label">Vulgäre Ausdrücke</div>
+            <div className="label">{s('vulgar')}</div>
             <div className="desc">Standardmässig ausgeschaltet</div>
           </div>
           <button className={`switch ${settings.vulgar ? 'on' : ''}`} onClick={() => patch({ vulgar: !settings.vulgar })} />
         </div>
 
-        <h3>Bedienung</h3>
+        <h3>{s('operation')}</h3>
         <div className="switch-row">
           <div>
-            <div className="label">Texteingabe</div>
+            <div className="label">{s('textInput')}</div>
             <div className="desc">Antwort tippen — Hinweis, Bewertung bleibt bei dir</div>
           </div>
           <button className={`switch ${settings.textInput ? 'on' : ''}`} onClick={() => patch({ textInput: !settings.textInput })} />
         </div>
         <div className="switch-row">
           <div>
-            <div className="label">Vorlesen</div>
+            <div className="label">{s('readAloud')}</div>
             <div className="desc">Sprachausgabe einschalten (Knopf ▶ auf jeder Karte)</div>
           </div>
           <button className={`switch ${settings.audio ? 'on' : ''}`} onClick={() => patch({ audio: !settings.audio })} />
@@ -1871,14 +1872,14 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         )}
         <div className="switch-row">
           <div>
-            <div className="label">Timer</div>
+            <div className="label">{s('timer')}</div>
             <div className="desc">Zeit pro Karte anzeigen</div>
           </div>
           <button className={`switch ${settings.timer ? 'on' : ''}`} onClick={() => patch({ timer: !settings.timer })} />
         </div>
         <div className="switch-row">
           <div>
-            <div className="label">Dunkles Design</div>
+            <div className="label">{s('darkTheme')}</div>
             <div className="desc">Hell oder dunkel</div>
           </div>
           <button className={`switch ${settings.theme === 'dark' ? 'on' : ''}`}
@@ -1917,7 +1918,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
       <FeedbackCard settings={settings} current={null} />
 
       <div className="card">
-        <h2 style={{ fontSize: 17 }}>Code einlösen</h2>
+        <h2 style={{ fontSize: 17 }}>{s('redeemCode')}</h2>
         <p className="subtle" style={{ fontSize: 14 }}>
           Kursgutschein oder Firmenplatz — der Code läuft nach der Kurszeit automatisch ab.
         </p>
@@ -1943,7 +1944,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
       </div>
 
       <div className="card">
-        <h2 style={{ fontSize: 17 }}>Konto &amp; Backup</h2>
+        <h2 style={{ fontSize: 17 }}>{s('accountBackup')}</h2>
         {user ? (
           <p className="subtle">Angemeldet als {user.email}</p>
         ) : (
@@ -2001,7 +2002,7 @@ export function FeedbackCard({ settings, current }: { settings: Settings; curren
 
   return (
     <div className="card">
-      <h2 style={{ fontSize: 17 }}>Feedback &amp; Fehler melden</h2>
+      <h2 style={{ fontSize: 17 }}>Feedback & Fehler melden</h2>
       <p className="subtle" style={{ marginBottom: 10 }}>
         {current ? `Aktuelle Karte: «${current.de}»` : 'Allgemeines Feedback zur App'}
       </p>

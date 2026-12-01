@@ -155,3 +155,78 @@ export function useT(lang: string) {
     return (k: UiKey) => d[k] || de[k]
   }, [lang])
 }
+
+/* --- Einstellungen & Verwaltung (Renato 01.12.2026) ------------------------
+   Einmal-Konfiguration: hier reichen DE/EN/ES vollstaendig, alle anderen
+   Sprachen fallen bewusst auf Englisch zurueck (besser als Deutsch). */
+export type SetKey =
+  | 'settingsTitle' | 'nativeLang' | 'explainIn' | 'autoNative' | 'german'
+  | 'grading' | 'simpleGrade' | 'advancedGrade' | 'cardType' | 'onlyWords' | 'onlySentences' | 'both'
+  | 'direction' | 'onlyUnderstand' | 'understandSpeak' | 'onlySpeak' | 'order' | 'byFrequency' | 'mixed'
+  | 'lifeAreas' | 'region' | 'everydayLanguage' | 'slang' | 'slangHint' | 'vulgar' | 'vulgarHint'
+  | 'operation' | 'textInput' | 'textInputHint' | 'readAloud' | 'readAloudHint' | 'autoRead'
+  | 'onlyButton' | 'afterInput' | 'afterSolution' | 'timer' | 'timerHint' | 'darkTheme' | 'darkHint'
+  | 'newPerDay' | 'reviewsPerDay' | 'reviewsHint' | 'redeemCode' | 'accountBackup' | 'feedbackReport' | 'save'
+
+const setDe: Record<SetKey, string> = {
+  settingsTitle: 'Einstellungen', nativeLang: 'Muttersprache', explainIn: 'Erklärungen in',
+  autoNative: 'Automatisch (Muttersprache)', german: 'Deutsch',
+  grading: 'Bewertung', simpleGrade: 'Einfach (Richtig/Falsch)', advancedGrade: 'Erweitert (4 Stufen)',
+  cardType: 'Kartentyp', onlyWords: 'Nur Wörter', onlySentences: 'Nur Sätze', both: 'Beides',
+  direction: 'Lernrichtung', onlyUnderstand: 'Nur verstehen', understandSpeak: 'Verstehen + sprechen', onlySpeak: 'Nur sprechen',
+  order: 'Reihenfolge', byFrequency: 'Nach Häufigkeit', mixed: 'Gemischt',
+  lifeAreas: 'Lebensbereiche', region: 'Region', everydayLanguage: 'Sprache im Alltag',
+  slang: 'Slang', slangHint: 'Umgangssprache aus CH, AT und DE',
+  vulgar: 'Vulgäre Ausdrücke', vulgarHint: 'Standardmässig ausgeschaltet',
+  operation: 'Bedienung', textInput: 'Texteingabe', textInputHint: 'Antwort tippen — Hinweis, Bewertung bleibt bei dir',
+  readAloud: 'Vorlesen', readAloudHint: 'Sprachausgabe einschalten (Knopf ▶ auf jeder Karte)',
+  autoRead: 'Wann automatisch vorlesen?', onlyButton: 'Nur auf Knopf', afterInput: 'Nach Eingabe', afterSolution: 'Nach Lösung',
+  timer: 'Timer', timerHint: 'Zeit pro Karte anzeigen', darkTheme: 'Dunkles Design', darkHint: 'Hell oder dunkel',
+  newPerDay: 'Neue Karten pro Tag', reviewsPerDay: 'Wiederholungen pro Tag', reviewsHint: 'Standard 120 — verhindert Rückstau',
+  redeemCode: 'Code einlösen', accountBackup: 'Konto & Backup', feedbackReport: 'Feedback & Fehler melden', save: 'Speichern',
+}
+
+const setEn: Record<SetKey, string> = {
+  settingsTitle: 'Settings', nativeLang: 'Native language', explainIn: 'Explanations in',
+  autoNative: 'Automatic (native language)', german: 'German',
+  grading: 'Grading', simpleGrade: 'Simple (right/wrong)', advancedGrade: 'Advanced (4 levels)',
+  cardType: 'Card type', onlyWords: 'Words only', onlySentences: 'Sentences only', both: 'Both',
+  direction: 'Learning direction', onlyUnderstand: 'Understand only', understandSpeak: 'Understand + speak', onlySpeak: 'Speak only',
+  order: 'Order', byFrequency: 'By frequency', mixed: 'Mixed',
+  lifeAreas: 'Life areas', region: 'Region', everydayLanguage: 'Everyday language',
+  slang: 'Slang', slangHint: 'Colloquial German from CH, AT and DE',
+  vulgar: 'Vulgar expressions', vulgarHint: 'Off by default',
+  operation: 'Controls', textInput: 'Typing', textInputHint: 'Type the answer — hint only, you grade',
+  readAloud: 'Read aloud', readAloudHint: 'Enable speech output (▶ button on each card)',
+  autoRead: 'When to read automatically?', onlyButton: 'Button only', afterInput: 'After input', afterSolution: 'After solution',
+  timer: 'Timer', timerHint: 'Show time per card', darkTheme: 'Dark design', darkHint: 'Light or dark',
+  newPerDay: 'New cards per day', reviewsPerDay: 'Reviews per day', reviewsHint: 'Default 120 — prevents backlog',
+  redeemCode: 'Redeem code', accountBackup: 'Account & backup', feedbackReport: 'Feedback & report errors', save: 'Save',
+}
+
+const setEs: Record<SetKey, string> = {
+  settingsTitle: 'Ajustes', nativeLang: 'Lengua materna', explainIn: 'Explicaciones en',
+  autoNative: 'Automático (lengua materna)', german: 'Alemán',
+  grading: 'Evaluación', simpleGrade: 'Simple (bien/mal)', advancedGrade: 'Avanzada (4 niveles)',
+  cardType: 'Tipo de tarjeta', onlyWords: 'Solo palabras', onlySentences: 'Solo frases', both: 'Ambos',
+  direction: 'Dirección de aprendizaje', onlyUnderstand: 'Solo entender', understandSpeak: 'Entender + hablar', onlySpeak: 'Solo hablar',
+  order: 'Orden', byFrequency: 'Por frecuencia', mixed: 'Mezclado',
+  lifeAreas: 'Áreas de la vida', region: 'Región', everydayLanguage: 'Lengua cotidiana',
+  slang: 'Jerga', slangHint: 'Lengua coloquial de CH, AT y DE',
+  vulgar: 'Expresiones vulgares', vulgarHint: 'Desactivadas por defecto',
+  operation: 'Controles', textInput: 'Escritura', textInputHint: 'Escribe la respuesta — solo pista, tú evalúas',
+  readAloud: 'Leer en voz alta', readAloudHint: 'Activar voz (botón ▶ en cada tarjeta)',
+  autoRead: '¿Cuándo leer automáticamente?', onlyButton: 'Solo con botón', afterInput: 'Tras escribir', afterSolution: 'Tras la solución',
+  timer: 'Cronómetro', timerHint: 'Mostrar tiempo por tarjeta', darkTheme: 'Diseño oscuro', darkHint: 'Claro u oscuro',
+  newPerDay: 'Tarjetas nuevas al día', reviewsPerDay: 'Repasos al día', reviewsHint: 'Estándar 120 — evita atrasos',
+  redeemCode: 'Canjear código', accountBackup: 'Cuenta y copia', feedbackReport: 'Comentarios e informar errores', save: 'Guardar',
+}
+
+const SETTINGS_I18N: Record<string, Record<SetKey, string>> = {
+  de: setDe, en: setEn, es: setEs,
+}
+
+export function setText(lang: string, k: SetKey): string {
+  const d = SETTINGS_I18N[lang] || setEn
+  return d[k] || setEn[k]
+}
