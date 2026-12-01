@@ -358,3 +358,66 @@ export function setText(lang: string, k: SetKey): string {
   const d = SETTINGS_I18N[lang] || setEn
   return d[k] || setEn[k]
 }
+
+/* --- Startseite / Anmeldung (Renato 01.12.2026) --------------------------- */
+export type HomeKey = 'headline' | 'whatLearn' | 'myPlan' | 'vocab' | 'signIn' | 'signOut' | 'email' | 'password'
+
+const homeDe: Record<HomeKey, string> = {
+  headline: 'Deutsch lernen — sofort loslegen', whatLearn: 'Was möchtest du lernen?',
+  myPlan: 'Mein Lernplan', vocab: 'Wortschatz', signIn: 'Anmelden', signOut: 'Abmelden',
+  email: 'E-Mail', password: 'Passwort',
+}
+const homeEn: Record<HomeKey, string> = {
+  headline: 'Learn German — start right away', whatLearn: 'What do you want to learn?',
+  myPlan: 'My study plan', vocab: 'Vocabulary', signIn: 'Sign in', signOut: 'Sign out',
+  email: 'Email', password: 'Password',
+}
+const homeEs: Record<HomeKey, string> = {
+  headline: 'Aprender alemán — empieza ya', whatLearn: '¿Qué quieres aprender?',
+  myPlan: 'Mi plan de estudio', vocab: 'Vocabulario', signIn: 'Entrar', signOut: 'Salir',
+  email: 'Correo', password: 'Contraseña',
+}
+const homeIt: Record<HomeKey, string> = {
+  headline: 'Impara il tedesco — inizia subito', whatLearn: 'Cosa vuoi imparare?',
+  myPlan: 'Il mio piano', vocab: 'Vocabolario', signIn: 'Accedi', signOut: 'Esci',
+  email: 'Email', password: 'Password',
+}
+const homePt: Record<HomeKey, string> = {
+  headline: 'Aprender alemão — começa já', whatLearn: 'O que queres aprender?',
+  myPlan: 'O meu plano', vocab: 'Vocabulário', signIn: 'Entrar', signOut: 'Sair',
+  email: 'Email', password: 'Palavra-passe',
+}
+const homeTr: Record<HomeKey, string> = {
+  headline: 'Almanca öğren — hemen başla', whatLearn: 'Ne öğrenmek istiyorsun?',
+  myPlan: 'Öğrenme planım', vocab: 'Kelime dağarcığı', signIn: 'Giriş yap', signOut: 'Çıkış yap',
+  email: 'E-posta', password: 'Şifre',
+}
+const homeAr: Record<HomeKey, string> = {
+  headline: 'تعلّم الألمانية — ابدأ فوراً', whatLearn: 'ماذا تريد أن تتعلم؟',
+  myPlan: 'خطتي الدراسية', vocab: 'المفردات', signIn: 'تسجيل الدخول', signOut: 'خروج',
+  email: 'البريد الإلكتروني', password: 'كلمة المرور',
+}
+const homeRu: Record<HomeKey, string> = {
+  headline: 'Учим немецкий — начинайте сразу', whatLearn: 'Что вы хотите изучать?',
+  myPlan: 'Мой план', vocab: 'Словарный запас', signIn: 'Войти', signOut: 'Выйти',
+  email: 'Эл. почта', password: 'Пароль',
+}
+const homePl: Record<HomeKey, string> = {
+  headline: 'Ucz się niemieckiego — zaczynaj od razu', whatLearn: 'Czego chcesz się uczyć?',
+  myPlan: 'Mój plan nauki', vocab: 'Słownictwo', signIn: 'Zaloguj się', signOut: 'Wyloguj się',
+  email: 'E-mail', password: 'Hasło',
+}
+const homeUk: Record<HomeKey, string> = {
+  headline: 'Вивчай німецьку — починай одразу', whatLearn: 'Що ти хочеш вивчати?',
+  myPlan: 'Мій план', vocab: 'Словниковий запас', signIn: 'Увійти', signOut: 'Вийти',
+  email: 'Ел. пошта', password: 'Пароль',
+}
+
+const HOME_I18N: Record<string, Record<HomeKey, string>> = {
+  de: homeDe, en: homeEn, es: homeEs, it: homeIt, pt: homePt, tr: homeTr,
+  ar: homeAr, ru: homeRu, pl: homePl, uk: homeUk,
+}
+
+export function homeText(lang: string, k: HomeKey): string {
+  return (HOME_I18N[lang] || homeEn)[k] || homeEn[k]
+}

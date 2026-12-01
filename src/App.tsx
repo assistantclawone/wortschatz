@@ -13,7 +13,8 @@ import {
 } from './lib/storage'
 import type { User, DailyCounter } from './lib/storage'
 import { ALL_WORDS, BY_ID, LEVELS, levelIndex } from './data'
-import { useT, setText } from './lib/i18n'
+import { useT, setText, homeText } from './lib/i18n'
+import type { HomeKey } from './lib/i18n'
 import { verifyCode } from './lib/codes'
 import { submitFeedback, feedbackAsText, loadFeedback } from './lib/feedback'
 import { isAdmin, createCodes, listCodes, extendCode, setCodeStatus, createOrg, orgOverview, codesAsText } from './lib/admin'
@@ -240,6 +241,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
   setCards: React.Dispatch<React.SetStateAction<Record<string, CardState>>>
   onStart: () => void
 }) {
+  const h = (k: HomeKey) => homeText(settings.native, k)
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [authBusy, setAuthBusy] = useState(false)
@@ -256,7 +258,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
   return (
     <div className="container">
       <div className="card">
-        <h2>Deutsch lernen — sofort loslegen</h2>
+        <h2>{h('headline')}</h2>
         <p className="subtle">Kein Download, kein Setup. Wort für Wort nach Häufigkeit,
           mit Spaced Repetition wie Anki — nur einfacher.</p>
 
@@ -308,7 +310,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
         </div>
 
         <div className="field">
-          <label>Wortschatz</label>
+          <label>{h('vocab')}</label>
           <div className="chips">
             {byLevel.map(b => (
               <span key={b.l} className="chip" style={{ background: 'var(--surface-2)' }}>
@@ -324,14 +326,14 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
       </div>
 
       <div className="card">
-        <h2 style={{ fontSize: 17 }}>Anmelden</h2>
+        <h2 style={{ fontSize: 17 }}>{h('signIn')}</h2>
         <p className="subtle" style={{ fontSize: 14 }}>
           Mit Konto ist dein Fortschritt auf jedem Gerät da. Ohne Konto bleibt er in diesem Browser.
         </p>
         {user ? (
           <div style={{ marginTop: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
             <span className="chip on">{user.email}</span>
-            <button className="btn btn-ghost" onClick={async () => { await signOut(); setUser(null) }}>Abmelden</button>
+            <button className="btn btn-ghost" onClick={async () => { await signOut(); setUser(null) }}>{h('signOut')}</button>
           </div>
         ) : (
           <>
