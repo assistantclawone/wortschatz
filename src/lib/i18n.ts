@@ -557,3 +557,23 @@ const PRICE_I18N: Record<string, Record<PriceKey, string>> = {
 export function priceText(lang: string, k: PriceKey): string {
   return (PRICE_I18N[lang] || prEn)[k] || prEn[k]
 }
+
+/* --- Feedback --------------------------------------------------------------- */
+export type FbKey = 'title' | 'cardError' | 'typo' | 'suggestion' | 'other' | 'general' | 'tooShort' | 'sending' | 'send'
+
+const fbDe: Record<FbKey, string> = { title: 'Feedback & Fehler melden', cardError: 'Fehler an dieser Karte', typo: 'Schreibfehler / Tippfehler', suggestion: 'Verbesserungsvorschlag', other: 'Sonstiges', general: 'Allgemeines Feedback zur App', tooShort: 'Bitte kurz beschreiben, was nicht stimmt.', sending: 'Wird gesendet …', send: 'Senden' }
+const fbEn: Record<FbKey, string> = { title: 'Feedback & report errors', cardError: 'Error on this card', typo: 'Spelling / typo', suggestion: 'Suggestion', other: 'Other', general: 'General feedback about the app', tooShort: 'Please describe briefly what is wrong.', sending: 'Sending …', send: 'Send' }
+const fbEs: Record<FbKey, string> = { title: 'Comentarios e informar errores', cardError: 'Error en esta tarjeta', typo: 'Falta / errata', suggestion: 'Sugerencia', other: 'Otro', general: 'Comentario general sobre la app', tooShort: 'Describe brevemente qué está mal.', sending: 'Enviando …', send: 'Enviar' }
+const fbIt: Record<FbKey, string> = { title: 'Commenti e segnalazioni', cardError: 'Errore su questa carta', typo: 'Errore di scrittura', suggestion: 'Suggerimento', other: 'Altro', general: 'Commento generale sull\'app', tooShort: 'Descrivi brevemente cosa non va.', sending: 'Invio …', send: 'Invia' }
+const fbPt: Record<FbKey, string> = { title: 'Comentários e erros', cardError: 'Erro neste cartão', typo: 'Gralha / erro', suggestion: 'Sugestão', other: 'Outro', general: 'Comentário geral sobre a app', tooShort: 'Descreve brevemente o que está mal.', sending: 'A enviar …', send: 'Enviar' }
+const fbTr: Record<FbKey, string> = { title: 'Geri bildirim ve hata', cardError: 'Bu kartta hata', typo: 'Yazım hatası', suggestion: 'Öneri', other: 'Diğer', general: 'Uygulama hakkında genel geri bildirim', tooShort: 'Lütfen kısaca neyin yanlış olduğunu yaz.', sending: 'Gönderiliyor …', send: 'Gönder' }
+const fbAr: Record<FbKey, string> = { title: 'ملاحظات وإبلاغ عن أخطاء', cardError: 'خطأ في هذه البطاقة', typo: 'خطأ إملائي', suggestion: 'اقتراح', other: 'أخرى', general: 'ملاحظة عامة عن التطبيق', tooShort: 'يرجى وصف المشكلة باختصار.', sending: 'جارٍ الإرسال …', send: 'إرسال' }
+const fbRu: Record<FbKey, string> = { title: 'Отзывы и ошибки', cardError: 'Ошибка на карточке', typo: 'Опечатка', suggestion: 'Предложение', other: 'Другое', general: 'Общий отзыв о приложении', tooShort: 'Кратко опишите, что не так.', sending: 'Отправка …', send: 'Отправить' }
+const fbPl: Record<FbKey, string> = { title: 'Opinie i błędy', cardError: 'Błąd na tej karcie', typo: 'Literówka', suggestion: 'Sugestia', other: 'Inne', general: 'Ogólna opinia o aplikacji', tooShort: 'Krótko opisz, co jest nie tak.', sending: 'Wysyłanie …', send: 'Wyślij' }
+const fbUk: Record<FbKey, string> = { title: 'Відгуки та помилки', cardError: 'Помилка на картці', typo: 'Друкова помилка', suggestion: 'Пропозиція', other: 'Інше', general: 'Загальний відгук про застосунок', tooShort: 'Коротко опиши, що не так.', sending: 'Надсилання …', send: 'Надіслати' }
+
+const FB_I18N: Record<string, Record<FbKey, string>> = { de: fbDe, en: fbEn, es: fbEs, it: fbIt, pt: fbPt, tr: fbTr, ar: fbAr, ru: fbRu, pl: fbPl, uk: fbUk }
+
+export function fbText(lang: string, k: FbKey): string {
+  return (FB_I18N[lang] || fbEn)[k] || fbEn[k]
+}

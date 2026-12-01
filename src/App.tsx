@@ -19,6 +19,8 @@ import { examText } from './lib/i18n'
 import type { ExamKey } from './lib/i18n'
 import { priceText } from './lib/i18n'
 import type { PriceKey } from './lib/i18n'
+import { fbText } from './lib/i18n'
+import type { FbKey } from './lib/i18n'
 import { verifyCode } from './lib/codes'
 import { submitFeedback, feedbackAsText, loadFeedback } from './lib/feedback'
 import { isAdmin, createCodes, listCodes, extendCode, setCodeStatus, createOrg, orgOverview, codesAsText } from './lib/admin'
@@ -2003,6 +2005,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
 
 /** Feedback: Fehler an einer Karte melden oder Verbesserung vorschlagen. */
 export function FeedbackCard({ settings, current }: { settings: Settings; current: Entry | null }) {
+  const fb = (k: FbKey) => fbText(settings.native, k)
   const [kind, setKind] = useState<'card-error' | 'typo' | 'suggestion' | 'other'>(
     current ? 'card-error' : 'suggestion',
   )
@@ -2012,7 +2015,7 @@ export function FeedbackCard({ settings, current }: { settings: Settings; curren
 
   const send = async () => {
     const text = msg.trim()
-    if (text.length < 3) { setSent('Bitte kurz beschreiben, was nicht stimmt.'); return }
+    if (text.length < 3) { setSent(fb('tooShort')); return }
     setBusy(true)
     const r = await submitFeedback({
       kind,
@@ -2034,9 +2037,9 @@ export function FeedbackCard({ settings, current }: { settings: Settings; curren
 
   return (
     <div className="card">
-      <h2 style={{ fontSize: 17 }}>Feedback & Fehler melden</h2>
+      <h2 style={{ fontSize: 17 }}>{fb('title')}</h2>
       <p className="subtle" style={{ marginBottom: 10 }}>
-        {current ? `Aktuelle Karte: «${current.de}»` : 'Allgemeines Feedback zur App'}
+        {current ? `Aktuelle Karte: «${current.de}»` : fb('general')}
       </p>
       <select className="answer-input" style={{ fontSize: 15, marginBottom: 10 }}
         value={kind} onChange={e => setKind(e.target.value as typeof kind)}>
