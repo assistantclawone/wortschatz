@@ -4,7 +4,10 @@ export const DEFAULT_SETTINGS: Settings = {
   native: 'en',
   explain: 'auto',   // 'auto' = Muttersprache; sonst Sprachcode
   evalMode: 'einfach',
-  cardTypes: 'beides',
+  // Satzkarten standardmaessig AUS (OpenClaw-Entscheid 01.12.2026, Vorgabe 37: "Der Satz
+  // kommt, sobald das Wort selbst sitzt"). Ein Default "beides" wuerde die Staffelung
+  // rezeptiv -> produktiv -> Satz aushebeln und Anfanger mit Kontext ueberladen.
+  cardTypes: 'wort',
   textInput: true,
   direction: 'beides',
   newPerDay: 10,

@@ -31,11 +31,29 @@ import type { BackendError } from './lib/backend'
    Reihenfolge beim Tippen nicht springt. */
 const GAP_CACHE = new Map<string, string[]>()
 
+/**
+ * Wortart-Heuristik. Entry hat kein pos-Feld, die Daten wurden ohne Wortart erzeugt.
+ * Ohne diese Filterung landeten Distraktoren wie "das Buch" in "..., das stimmt."
+ * (Renato 01.12.2026: "die Antwortmoeglichkeiten sind nicht gut").
+ */
+function wortart(w: string): 'nomen' | 'verb' | 'adj' | 'sonst' {
+  const s = w.trim().toLowerCase()
+  if (/^(der|die|das)\s/.test(s)) return 'nomen'
+  if (/(ung|heit|keit|schaft|tion|taet|tät|enz|anz|nis|ismus|ling)$/.test(s)) return 'nomen'
+  if (/(lich|ig|isch|bar|sam|los|voll|haft)$/.test(s)) return 'adj'
+  if (/(en|eln|ern)$/.test(s) && s.length > 4) return 'verb'
+  return 'sonst'
+}
+
 function gapChoicesFor(e: Entry): string[] {
   const key = e.id || e.de
   const hit = GAP_CACHE.get(key)
   if (hit) return hit
-  const pool = ALL_WORDS.filter(w => w.level === e.level && w.de !== e.de)
+  const alle = ALL_WORDS.filter(w => w.level === e.level && w.de !== e.de)
+  const art = wortart(e.de)
+  // Bevorzugt gleiche Wortart - sonst ist die Auswahl nicht pruefbar, sondern Raterei.
+  const gleich = alle.filter(w => wortart(w.de) === art)
+  const pool = gleich.length >= 3 ? gleich : alle
   if (!pool.length) return [e.de]
   const seed = key.split('').reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 100003, 11)
   const picks: string[] = []
