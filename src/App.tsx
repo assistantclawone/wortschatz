@@ -13,6 +13,7 @@ import {
 } from './lib/storage'
 import type { User, DailyCounter } from './lib/storage'
 import { ALL_WORDS, BY_ID, LEVELS, levelIndex } from './data'
+import { useT } from './lib/i18n'
 import { submitFeedback, feedbackAsText, loadFeedback } from './lib/feedback'
 import { isAdmin, createCodes, listCodes, extendCode, setCodeStatus, createOrg, orgOverview, codesAsText } from './lib/admin'
 import {
@@ -105,6 +106,8 @@ type View = 'setup' | 'trainer' | 'stats' | 'settings' | 'admin' | 'preise' | 'e
 
 export function App() {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
+  // Muss VOR jedem fruehen return stehen (Hook-Reihenfolge, React #310).
+  const t = useT(settings.native)
   const [cards, setCards] = useState<Record<string, CardState>>({})
   const [daily, setDaily] = useState<DailyCounter>({ date: todayKey(), newDone: 0, reviewDone: 0 })
   const [user, setUser] = useState<User | null>(null)
@@ -161,22 +164,22 @@ export function App() {
         <h1>Wortschatz</h1>
         <span className="spacer" />
         {view !== 'trainer' && (
-          <button className="icon-btn" onClick={() => setView('stats')} title="Fortschritt">📊</button>
+          <button className="icon-btn" onClick={() => setView('stats')} title={t('progress')}>📊</button>
         )}
         {view !== 'exam' && view !== 'trainer' && (
-          <button className="icon-btn" onClick={() => setView('exam')} title="Prüfung: Stand messen">🎓</button>
+          <button className="icon-btn" onClick={() => setView('exam')} title={t('exam')}>🎓</button>
         )}
         {view !== 'settings' && (
-          <button className="icon-btn" onClick={() => setView('settings')} title="Einstellungen">⚙️</button>
+          <button className="icon-btn" onClick={() => setView('settings')} title={t('settings')}>⚙️</button>
         )}
         {view !== 'setup' && view !== 'trainer' && (
-          <button className="icon-btn" onClick={() => setView('setup')} title="Start">🏠</button>
+          <button className="icon-btn" onClick={() => setView('setup')} title={t('home')}>🏠</button>
         )}
         {admin && view !== 'admin' && (
-          <button className="icon-btn" onClick={() => setView('admin')} title="Verwaltung">🔑</button>
+          <button className="icon-btn" onClick={() => setView('admin')} title={t('admin')}>🔑</button>
         )}
         {view !== 'preise' && (
-          <button className="icon-btn" onClick={() => setView('preise')} title="Preise">💳</button>
+          <button className="icon-btn" onClick={() => setView('preise')} title={t('prices')}>💳</button>
         )}
       </div>
 
@@ -439,6 +442,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
   daily: DailyCounter; setDaily: React.Dispatch<React.SetStateAction<DailyCounter>>
   onExit: () => void
 }) {
+  const t = useT(settings.native)
   const [queue, setQueue] = useState<QueueItem[]>([])
   const [idx, setIdx] = useState(0)
   // Aktuelle Karte — bewusst hier oben, damit alle Hooks damit rechnen koennen.
@@ -615,7 +619,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
     return (
       <div className="container" style={{ display: 'grid', placeItems: 'center', minHeight: '60vh' }}>
         <div className="card" style={{ textAlign: 'center' }}>
-          <h2>Gerade keine Karte 🎉</h2>
+          <h2>{t('noCards')}</h2>
           <p className="subtle">{grund}</p>
           <p className="subtle" style={{ fontSize: 13 }}>
             Sichtbare Wörter insgesamt: {sichtbar} · Warteschlange: {queue.length}
@@ -866,7 +870,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
     return (
       <div className="container" style={{ padding: 24 }}>
         <div className="card">
-          <h2>Karte konnte nicht geladen werden</h2>
+          <h2>{t('loadError')}</h2>
           <p className="subtle">Interner Zustand: Position {idx}, Warteschlange {queue.length}.</p>
           <button className="btn btn-primary btn-block" style={{ marginTop: 12 }} onClick={onExit}>Zurück</button>
         </div>
@@ -956,14 +960,14 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
               autoFocus value={typed}
               onChange={ev => setTyped(ev.target.value)}
               onKeyDown={ev => { if (ev.key === 'Enter') checkTyped() }}
-              placeholder={current.kind === 'satz' ? 'Satz auf Deutsch tippen …' : 'Antwort tippen …'}
+              placeholder={current.kind === 'satz' ? t('typeSentence') : t('typeAnswer')}
               autoComplete="off" autoCapitalize="off" spellCheck={false} />
 
             <div style={{ display: 'flex', gap: 8, marginTop: 8, alignItems: 'center' }}>
               <button className={`btn ${listening ? 'btn-primary' : 'btn-secondary'}`}
                 style={{ flex: 1, fontSize: 14 }}
                 onClick={listening ? stopListening : startListening}>
-                {listening ? '● Aufnahme läuft — stopp' : '🎤 Sprechen statt tippen'}
+                {listening ? '● ' + t('listen') : '🎤 ' + t('speak')}
               </button>
             </div>
             {speechErr && <p className="subtle" style={{ fontSize: 12, marginTop: 6 }}>{speechErr}</p>}
@@ -975,7 +979,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
               <div className="divider" />
               {pickedGap && (
                 <div className={`gap-verdict ${hint ? 'ok' : 'bad'}`}>
-                  {hint ? '✓ Richtig' : `✗ Leider falsch — richtig ist „${e.de}"`}
+                  {hint ? t('verdictOk') : `${t('verdictNo')} „${e.de}“`}
                 </div>
               )}
               {hint !== null && !pickedGap && (
@@ -984,7 +988,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
                       Kein Urteil, kein Prozentbalken — nur die Gegenüberstellung. */}
                   <div className="anki-diff">
                     <div className="anki-row">
-                      <div className="anki-label">Deine Eingabe</div>
+                      <div className="anki-label">{t('yourInput')}</div>
                       <div className="anki-line">
                         {typedDiff.input.map((seg, k) => (
                           <span key={k} className={`anki-${seg.kind}`}>{seg.text}</span>
@@ -992,7 +996,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
                       </div>
                     </div>
                     <div className="anki-row">
-                      <div className="anki-label">Lösung</div>
+                      <div className="anki-label">{t('solution')}</div>
                       <div className="anki-line">
                         {typedDiff.target.map((seg, k) => (
                           <span key={k} className={`anki-${seg.kind}`}>{seg.text}</span>
@@ -1057,7 +1061,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
         )}
         {!revealed && !hoeren && gapOptions.length === 0 && !inputActive && (
           <button className="btn btn-primary btn-block" onClick={reveal}>
-            Antwort zeigen
+            {t('showAnswer')}
           </button>
         )}
         {!revealed && !hoeren && inputActive && gapOptions.length === 0 && (
@@ -1068,15 +1072,15 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
         {revealed && !hoeren && (
           settings.evalMode === 'einfach' ? (
             <div className="gradebar g2">
-              <button className="grade g-again" onClick={() => grade('wrong')}>Falsch</button>
-              <button className="grade g-good" onClick={() => grade('right')}>Richtig</button>
+              <button className="grade g-again" onClick={() => grade('wrong')}>{t('wrong')}</button>
+              <button className="grade g-good" onClick={() => grade('right')}>{t('right')}</button>
             </div>
           ) : (
             <div className="gradebar g4">
-              <button className="grade g-again" onClick={() => grade('again')}>Nochmal<small>{labels.again}</small></button>
-              <button className="grade g-hard" onClick={() => grade('hard')}>Schwer<small>{labels.hard}</small></button>
-              <button className="grade g-good" onClick={() => grade('good')}>Gut<small>{labels.good}</small></button>
-              <button className="grade g-easy" onClick={() => grade('easy')}>Einfach<small>{labels.easy}</small></button>
+              <button className="grade g-again" onClick={() => grade('again')}>{t('again')}<small>{labels.again}</small></button>
+              <button className="grade g-hard" onClick={() => grade('hard')}>{t('hard')}<small>{labels.hard}</small></button>
+              <button className="grade g-good" onClick={() => grade('good')}>{t('good')}<small>{labels.good}</small></button>
+              <button className="grade g-easy" onClick={() => grade('easy')}>{t('easy')}<small>{labels.easy}</small></button>
             </div>
           )
         )}
