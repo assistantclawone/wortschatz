@@ -739,6 +739,36 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
     setListening(false)
   }
 
+  // Lueckentext mit vier Antworten statt freiem Tippen (Renato 01.12.2026):
+  // Im Satz kann sprachlich viel passen — ohne Auswahl ist die Aufgabe nicht loesbar.
+  const gapOptions = useMemo(() => {
+    if (!e || current.kind !== 'satz' || current.dir !== 'rec') return [] as string[]
+    const pool = ALL_WORDS.filter(w => w.level === e.level && w.de !== e.de)
+    if (!pool.length) return [] as string[]
+    const seed = (e.id || e.de).split('').reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 100003, 11)
+    const picks: string[] = []
+    let i = 0
+    while (picks.length < 3 && i < 400) {
+      const cand = pool[(seed + i * 977) % pool.length].de
+      if (cand !== e.de && !picks.includes(cand)) picks.push(cand)
+      i++
+    }
+    return [...picks, e.de].sort((a, b) => ((seed + a.length * 17) % 13) - ((seed + b.length * 17) % 13))
+  }, [e?.id, e?.level, current.kind, current.dir])
+
+  const pickGap = (wort: string) => {
+    if (!e || revealed) return
+    const ok = normalize(wort) === normalize(e.de)
+    setTyped(wort)
+    setHint(ok)
+    setTypoClose(false)
+    setRevealed(true)
+    if (settings.audio && settings.audioMode === 'afterReveal' && !audioNudged) {
+      setAudioNudged(true)
+      speak(e.de, true)
+    }
+  }
+
   const checkTyped = () => {
     if (!typed.trim()) return
     const exact = isExactAnswer(typed, checkTarget)
@@ -855,7 +885,19 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
             <button className="icon-btn play-btn" title="Vorlesen" onClick={() => speak(current.entry.de, true)}>▶</button>
           </div>
 
-          {!revealed && inputActive && (
+          {!revealed && inputActive && current.kind === 'satz' && current.dir === 'rec' && (
+            <div style={{ display: 'grid', gap: 8 }}>
+              <p className="subtle" style={{ fontSize: 13, margin: 0 }}>Welches Wort passt in die Lücke?</p>
+              {gapOptions.map(w => (
+                <button key={w} className="btn btn-secondary btn-block" style={{ textAlign: 'left' }}
+                  onClick={() => pickGap(w)}>
+                  {w}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {!revealed && inputActive && !(current.kind === 'satz' && current.dir === 'rec') && (
             <>
             <input className={`answer-input ${hint === true ? 'correct' : hint === false ? 'wrong' : ''}`}
               autoFocus value={typed}
@@ -940,36 +982,40 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
             </>
           )}
 
-          {!revealed && !inputActive && (
-            <button className="btn btn-primary btn-block" onClick={reveal}>
-              Antwort zeigen
-            </button>
-          )}
-          {!revealed && inputActive && (
-            <button className="btn btn-primary btn-block" onClick={checkTyped} disabled={!typed.trim()}>
-              Prüfen
-            </button>
-          )}
         </div>
       </div>
       )}
       </div>
 
-      {revealed && !hoeren && (
-        settings.evalMode === 'einfach' ? (
-          <div className="gradebar g2">
-            <button className="grade g-again" onClick={() => grade('wrong')}>Falsch</button>
-            <button className="grade g-good" onClick={() => grade('right')}>Richtig</button>
-          </div>
-        ) : (
-          <div className="gradebar g4">
-            <button className="grade g-again" onClick={() => grade('again')}>Nochmal<small>{labels.again}</small></button>
-            <button className="grade g-hard" onClick={() => grade('hard')}>Schwer<small>{labels.hard}</small></button>
-            <button className="grade g-good" onClick={() => grade('good')}>Gut<small>{labels.good}</small></button>
-            <button className="grade g-easy" onClick={() => grade('easy')}>Einfach<small>{labels.easy}</small></button>
-          </div>
-        )
-      )}
+      {/* Aktionsleiste: immer buendig am unteren Bildschirmrand (Renato 01.12.2026).
+          Der Inhalt darueber scrollt unabhaengig, die Knoepfe bleiben erreichbar. */}
+      <div className="actionbar">
+        {!revealed && !hoeren && !inputActive && (
+          <button className="btn btn-primary btn-block" onClick={reveal}>
+            Antwort zeigen
+          </button>
+        )}
+        {!revealed && !hoeren && inputActive && !(current.kind === 'satz' && current.dir === 'rec') && (
+          <button className="btn btn-primary btn-block" onClick={checkTyped} disabled={!typed.trim()}>
+            Prüfen
+          </button>
+        )}
+        {revealed && !hoeren && (
+          settings.evalMode === 'einfach' ? (
+            <div className="gradebar g2">
+              <button className="grade g-again" onClick={() => grade('wrong')}>Falsch</button>
+              <button className="grade g-good" onClick={() => grade('right')}>Richtig</button>
+            </div>
+          ) : (
+            <div className="gradebar g4">
+              <button className="grade g-again" onClick={() => grade('again')}>Nochmal<small>{labels.again}</small></button>
+              <button className="grade g-hard" onClick={() => grade('hard')}>Schwer<small>{labels.hard}</small></button>
+              <button className="grade g-good" onClick={() => grade('good')}>Gut<small>{labels.good}</small></button>
+              <button className="grade g-easy" onClick={() => grade('easy')}>Einfach<small>{labels.easy}</small></button>
+            </div>
+          )
+        )}
+      </div>
     </div>
   )
 }
