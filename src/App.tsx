@@ -766,7 +766,11 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
   // Lueckentext mit vier Antworten statt freiem Tippen (Renato 01.12.2026).
   // Bewusst KEIN Hook: oberhalb gibt es ein frühes return (leere Queue), ein Hook
   // danach würde die Hook-Reihenfolge brechen (React #310).
-  const gapOptions = e && current.kind === 'satz' && current.dir === 'rec' ? gapChoicesFor(e) : []
+  // Lueckensatz liegt vor, wenn der Prompt die Luecke '…' enthaelt. Das gilt auch
+  // fuer produktive Karten, deren Muttersprachen-Satz fehlt (Fallback auf den
+  // deutschen Satz mit Luecke) - dort ist die Aufgabe ohne Auswahl nicht loesbar.
+  const promptHasGap = typeof front === 'string' && front.includes('\u2026')
+  const gapOptions = e && current.kind === 'satz' && (current.dir === 'rec' || promptHasGap) ? gapChoicesFor(e) : []
 
   const pickGap = (wort: string) => {
     if (!e || revealed) return
@@ -900,7 +904,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
             <button className="icon-btn play-btn" title="Vorlesen" onClick={() => speak(current.entry.de, true)}>▶</button>
           </div>
 
-          {!revealed && inputActive && current.kind === 'satz' && current.dir === 'rec' && (
+          {!revealed && inputActive && current.kind === 'satz' && (current.dir === 'rec' || promptHasGap) && (
             <div style={{ display: 'grid', gap: 8 }}>
               <p className="subtle" style={{ fontSize: 13, margin: 0 }}>Welches Wort passt in die Lücke?</p>
               {gapOptions.map(w => (
