@@ -21,6 +21,7 @@ import { priceText } from './lib/i18n'
 import type { PriceKey } from './lib/i18n'
 import { fbText } from './lib/i18n'
 import { home2 } from './lib/i18n'
+import { catLabel, lifeAreasHint } from './lib/cats'
 import type { Home2Key } from './lib/i18n'
 import type { FbKey } from './lib/i18n'
 import { verifyCode } from './lib/codes'
@@ -1757,7 +1758,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
   return (
     <div className="container">
       <div className="card">
-        <h2>Einstellungen</h2>
+        <h2>{s('settingsTitle')}</h2>
 
         <div className="field">
           <label>{s('nativeLang')}</label>
@@ -1767,12 +1768,12 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         </div>
 
         <div className="field">
-          <label>Erklärungen in</label>
+          <label>{s('explainIn')}</label>
           <select className="select" value={(settings as any).explainLang ?? (settings as any).explain ?? 'auto'}
             onChange={e => patch({ explainLang: e.target.value } as any)}>
-            <option value="auto">Automatisch (Muttersprache)</option>
+            <option value="auto">{s('autoNative')}</option>
             {LANGS.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
-            <option value="de">Deutsch</option>
+            <option value="de">{s('german')}</option>
           </select>
           <p className="subtle" style={{ fontSize: 12, marginTop: 6 }}>
             Sprache der kurzen Bedeutungserklärung unter der Lösung.
@@ -1783,9 +1784,9 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           <label>{s('grading')}</label>
           <div className="chips">
             <button className={`chip ${settings.evalMode === 'einfach' ? 'on' : 'off'}`}
-              onClick={() => patch({ evalMode: 'einfach' })}>Einfach (Richtig/Falsch)</button>
+              onClick={() => patch({ evalMode: 'einfach' })}>{s('simpleGrade')}</button>
             <button className={`chip ${settings.evalMode === 'erweitert' ? 'on' : 'off'}`}
-              onClick={() => patch({ evalMode: 'erweitert' })}>Erweitert (4 Stufen)</button>
+              onClick={() => patch({ evalMode: 'erweitert' })}>{s('advancedGrade')}</button>
           </div>
         </div>
 
@@ -1793,11 +1794,11 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           <label>{s('cardType')}</label>
           <div className="chips">
             <button className={`chip ${settings.cardTypes === 'wort' ? 'on' : 'off'}`}
-              onClick={() => patch({ cardTypes: 'wort' })}>Nur Wörter</button>
+              onClick={() => patch({ cardTypes: 'wort' })}>{s('onlyWords')}</button>
             <button className={`chip ${settings.cardTypes === 'satz' ? 'on' : 'off'}`}
-              onClick={() => patch({ cardTypes: 'satz' })}>Nur Sätze</button>
+              onClick={() => patch({ cardTypes: 'satz' })}>{s('onlySentences')}</button>
             <button className={`chip ${settings.cardTypes === 'beides' ? 'on' : 'off'}`}
-              onClick={() => patch({ cardTypes: 'beides' })}>Beides</button>
+              onClick={() => patch({ cardTypes: 'beides' })}>{s('both')}</button>
           </div>
         </div>
 
@@ -1805,11 +1806,11 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           <label>{s('direction')}</label>
           <div className="chips">
             <button className={`chip ${settings.direction === 'rezeptiv' ? 'on' : 'off'}`}
-              onClick={() => patch({ direction: 'rezeptiv' })}>Nur verstehen</button>
+              onClick={() => patch({ direction: 'rezeptiv' })}>{s('onlyUnderstand')}</button>
             <button className={`chip ${settings.direction === 'beides' ? 'on' : 'off'}`}
-              onClick={() => patch({ direction: 'beides' })}>Verstehen + sprechen</button>
+              onClick={() => patch({ direction: 'beides' })}>{s('understandSpeak')}</button>
             <button className={`chip ${settings.direction === 'produktiv' ? 'on' : 'off'}`}
-              onClick={() => patch({ direction: 'produktiv' })}>Nur sprechen</button>
+              onClick={() => patch({ direction: 'produktiv' })}>{s('onlySpeak')}</button>
           </div>
         </div>
 
@@ -1817,9 +1818,9 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           <label>{s('order')}</label>
           <div className="chips">
             <button className={`chip ${settings.order === 'rank' ? 'on' : 'off'}`}
-              onClick={() => patch({ order: 'rank' })}>Nach Häufigkeit</button>
+              onClick={() => patch({ order: 'rank' })}>{s('byFrequency')}</button>
             <button className={`chip ${settings.order === 'random' ? 'on' : 'off'}`}
-              onClick={() => patch({ order: 'random' })}>Gemischt</button>
+              onClick={() => patch({ order: 'random' })}>{s('mixed')}</button>
           </div>
           <p className="subtle" style={{ fontSize: 13, marginTop: 6 }}>
             Häufigkeit: die häufigsten Wörter zuerst. Gemischt: zufällig aus deiner Auswahl.
@@ -1828,12 +1829,12 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
 
         <h3>{s('lifeAreas')}</h3>
         <p className="subtle" style={{ fontSize: 13, marginBottom: 10 }}>
-          Abwählen, was du nicht brauchst — diese Wörter kommen dann nicht.
+          {lifeAreasHint(settings.native)}
         </p>
         <div className="chips">
           {Object.entries(CAT_LABELS).map(([k, v]) => (
             <button key={k} className={`chip ${settings.cats.includes(k as never) ? 'on' : 'off'}`}
-              onClick={() => toggleCat(k)}>{v}</button>
+              onClick={() => toggleCat(k)}>{catLabel(settings.native, k)}</button>
           ))}
         </div>
 
@@ -1847,18 +1848,18 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           ))}
         </div>
 
-        <h3>Sprache im Alltag</h3>
+        <h3>{s('everydayLanguage')}</h3>
         <div className="switch-row">
           <div>
             <div className="label">{s('slang')}</div>
-            <div className="desc">Umgangssprache aus CH, AT und DE</div>
+            <div className="desc">{s('slangHint')}</div>
           </div>
           <button className={`switch ${settings.slang ? 'on' : ''}`} onClick={() => patch({ slang: !settings.slang })} />
         </div>
         <div className="switch-row">
           <div>
             <div className="label">{s('vulgar')}</div>
-            <div className="desc">Standardmässig ausgeschaltet</div>
+            <div className="desc">{s('vulgarHint')}</div>
           </div>
           <button className={`switch ${settings.vulgar ? 'on' : ''}`} onClick={() => patch({ vulgar: !settings.vulgar })} />
         </div>
@@ -1867,27 +1868,27 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         <div className="switch-row">
           <div>
             <div className="label">{s('textInput')}</div>
-            <div className="desc">Antwort tippen — Hinweis, Bewertung bleibt bei dir</div>
+            <div className="desc">{s('textInputHint')}</div>
           </div>
           <button className={`switch ${settings.textInput ? 'on' : ''}`} onClick={() => patch({ textInput: !settings.textInput })} />
         </div>
         <div className="switch-row">
           <div>
             <div className="label">{s('readAloud')}</div>
-            <div className="desc">Sprachausgabe einschalten (Knopf ▶ auf jeder Karte)</div>
+            <div className="desc">{s('readAloudHint')}</div>
           </div>
           <button className={`switch ${settings.audio ? 'on' : ''}`} onClick={() => patch({ audio: !settings.audio })} />
         </div>
         {settings.audio && (
           <div className="field">
-            <label>Wann automatisch vorlesen?</label>
+            <label>{s('autoRead')}</label>
             <div className="chips">
               <button className={`chip ${settings.audioMode === 'manual' ? 'on' : 'off'}`}
-                onClick={() => patch({ audioMode: 'manual' })}>Nur auf Knopf</button>
+                onClick={() => patch({ audioMode: 'manual' })}>{s('onlyButton')}</button>
               <button className={`chip ${settings.audioMode === 'afterInput' ? 'on' : 'off'}`}
-                onClick={() => patch({ audioMode: 'afterInput' })}>Nach Eingabe</button>
+                onClick={() => patch({ audioMode: 'afterInput' })}>{s('afterInput')}</button>
               <button className={`chip ${settings.audioMode === 'afterReveal' ? 'on' : 'off'}`}
-                onClick={() => patch({ audioMode: 'afterReveal' })}>Nach Lösung</button>
+                onClick={() => patch({ audioMode: 'afterReveal' })}>{s('afterSolution')}</button>
             </div>
             <p className="subtle" style={{ fontSize: 13, marginTop: 6 }}>
               Standard: nur auf Knopf — so bleibt die aktive Erinnerung erhalten.
@@ -1897,14 +1898,14 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
         <div className="switch-row">
           <div>
             <div className="label">{s('timer')}</div>
-            <div className="desc">Zeit pro Karte anzeigen</div>
+            <div className="desc">{s('timerHint')}</div>
           </div>
           <button className={`switch ${settings.timer ? 'on' : ''}`} onClick={() => patch({ timer: !settings.timer })} />
         </div>
         <div className="switch-row">
           <div>
             <div className="label">{s('darkTheme')}</div>
-            <div className="desc">Hell oder dunkel</div>
+            <div className="desc">{s('darkHint')}</div>
           </div>
           <button className={`switch ${settings.theme === 'dark' ? 'on' : ''}`}
             onClick={() => patch({ theme: settings.theme === 'dark' ? 'light' : 'dark' })} />
@@ -1919,7 +1920,7 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           <div style={{ marginTop: 12 }}>
             <div className="switch-row">
               <div>
-                <div className="label">Neue Karten pro Tag</div>
+                <div className="label">{s('newPerDay')}</div>
                 <div className="desc">Standard 10 — kleine tägliche Mengen schlagen grosse Blöcke</div>
               </div>
               <input className="answer-input" style={{ width: 90, textAlign: 'center', fontSize: 16 }}
@@ -1928,8 +1929,8 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
             </div>
             <div className="switch-row">
               <div>
-                <div className="label">Wiederholungen pro Tag</div>
-                <div className="desc">Standard 120 — verhindert Rückstau</div>
+                <div className="label">{s('reviewsPerDay')}</div>
+                <div className="desc">{s('reviewsHint')}</div>
               </div>
               <input className="answer-input" style={{ width: 90, textAlign: 'center', fontSize: 16 }}
                 type="number" min={10} max={500} value={settings.reviewsPerDay}
