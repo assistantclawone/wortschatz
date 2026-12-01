@@ -421,3 +421,66 @@ const HOME_I18N: Record<string, Record<HomeKey, string>> = {
 export function homeText(lang: string, k: HomeKey): string {
   return (HOME_I18N[lang] || homeEn)[k] || homeEn[k]
 }
+
+/* --- Pruefung & Fortschritt ------------------------------------------------- */
+export type ExamKey = 'noExamWords' | 'examDone' | 'examWrong' | 'whatMeans' | 'cardsSeen' | 'progressPerLevel'
+
+const examDe: Record<ExamKey, string> = {
+  noExamWords: 'Keine Wörter für eine Prüfung verfügbar.', examDone: 'Prüfung abgeschlossen',
+  examWrong: 'Diese Wörter waren falsch', whatMeans: 'Was bedeutet das?',
+  cardsSeen: 'Karten gesehen', progressPerLevel: 'Fortschritt pro Stufe',
+}
+const examEn: Record<ExamKey, string> = {
+  noExamWords: 'No words available for a test.', examDone: 'Test completed',
+  examWrong: 'These words were wrong', whatMeans: 'What does this mean?',
+  cardsSeen: 'Cards seen', progressPerLevel: 'Progress per level',
+}
+const examEs: Record<ExamKey, string> = {
+  noExamWords: 'No hay palabras para el examen.', examDone: 'Examen terminado',
+  examWrong: 'Estas palabras estaban mal', whatMeans: '¿Qué significa esto?',
+  cardsSeen: 'Tarjetas vistas', progressPerLevel: 'Progreso por nivel',
+}
+const examIt: Record<ExamKey, string> = {
+  noExamWords: 'Nessuna parola per la prova.', examDone: 'Prova completata',
+  examWrong: 'Queste parole erano sbagliate', whatMeans: 'Cosa significa?',
+  cardsSeen: 'Carte viste', progressPerLevel: 'Progresso per livello',
+}
+const examPt: Record<ExamKey, string> = {
+  noExamWords: 'Sem palavras para o teste.', examDone: 'Teste concluído',
+  examWrong: 'Estas palavras estavam erradas', whatMeans: 'O que significa isto?',
+  cardsSeen: 'Cartões vistos', progressPerLevel: 'Progresso por nível',
+}
+const examTr: Record<ExamKey, string> = {
+  noExamWords: 'Sınav için kelime yok.', examDone: 'Sınav tamamlandı',
+  examWrong: 'Bu kelimeler yanlıştı', whatMeans: 'Bu ne anlama geliyor?',
+  cardsSeen: 'Görülen kartlar', progressPerLevel: 'Seviye başına ilerleme',
+}
+const examAr: Record<ExamKey, string> = {
+  noExamWords: 'لا توجد كلمات للاختبار.', examDone: 'اكتمل الاختبار',
+  examWrong: 'هذه الكلمات كانت خاطئة', whatMeans: 'ماذا يعني هذا؟',
+  cardsSeen: 'البطاقات المشاهدة', progressPerLevel: 'التقدم حسب المستوى',
+}
+const examRu: Record<ExamKey, string> = {
+  noExamWords: 'Нет слов для экзамена.', examDone: 'Экзамен завершён',
+  examWrong: 'Эти слова были неверны', whatMeans: 'Что это значит?',
+  cardsSeen: 'Просмотрено карточек', progressPerLevel: 'Прогресс по уровню',
+}
+const examPl: Record<ExamKey, string> = {
+  noExamWords: 'Brak słów do testu.', examDone: 'Test zakończony',
+  examWrong: 'Te słowa były błędne', whatMeans: 'Co to znaczy?',
+  cardsSeen: 'Wyświetlone karty', progressPerLevel: 'Postęp według poziomu',
+}
+const examUk: Record<ExamKey, string> = {
+  noExamWords: 'Немає слів для іспиту.', examDone: 'Іспит завершено',
+  examWrong: 'Ці слова були неправильні', whatMeans: 'Що це означає?',
+  cardsSeen: 'Переглянуто карток', progressPerLevel: 'Прогрес за рівнем',
+}
+
+const EXAM_I18N: Record<string, Record<ExamKey, string>> = {
+  de: examDe, en: examEn, es: examEs, it: examIt, pt: examPt, tr: examTr,
+  ar: examAr, ru: examRu, pl: examPl, uk: examUk,
+}
+
+export function examText(lang: string, k: ExamKey): string {
+  return (EXAM_I18N[lang] || examEn)[k] || examEn[k]
+}

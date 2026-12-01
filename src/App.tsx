@@ -15,6 +15,8 @@ import type { User, DailyCounter } from './lib/storage'
 import { ALL_WORDS, BY_ID, LEVELS, levelIndex } from './data'
 import { useT, setText, homeText } from './lib/i18n'
 import type { HomeKey } from './lib/i18n'
+import { examText } from './lib/i18n'
+import type { ExamKey } from './lib/i18n'
 import { verifyCode } from './lib/codes'
 import { submitFeedback, feedbackAsText, loadFeedback } from './lib/feedback'
 import { isAdmin, createCodes, listCodes, extendCode, setCodeStatus, createOrg, orgOverview, codesAsText } from './lib/admin'
@@ -1379,6 +1381,7 @@ function shuffle<T>(a: T[]): T[] {
    bewertet (kein SRS-Eingriff): Eine Prüfung soll den Stand messen,
    nicht das Lernintervall verändern. */
 function Exam({ settings, onBack }: { settings: Settings; onBack: () => void }) {
+  const e = (k: ExamKey) => examText(settings.native, k)
   const size = Math.max(5, Math.min(50, settings.examSize ?? 20))
   const levelNow = settings.maxLevel ?? 'A1'
   const [fragen, setFragen] = useState<{ entry: Entry; optionen: string[] }[]>([])
@@ -1405,7 +1408,7 @@ function Exam({ settings, onBack }: { settings: Settings; onBack: () => void }) 
     setFragen(gebaut)
   }, [])
 
-  if (!fragen.length) return <div className="container"><div className="card">Keine Wörter für eine Prüfung verfügbar.</div></div>
+  if (!fragen.length) return <div className="container"><div className="card">{e('noExamWords')}</div></div>
 
   if (fertig) {
     const richtig = antworten.filter(a => a.richtig).length
@@ -1414,7 +1417,7 @@ function Exam({ settings, onBack }: { settings: Settings; onBack: () => void }) 
     return (
       <div className="container">
         <div className="card">
-          <h2>Prüfung abgeschlossen</h2>
+          <h2>{e('examDone')}</h2>
           <div style={{ fontSize: 44, fontWeight: 700, margin: '10px 0' }}>{richtig} / {antworten.length}</div>
           <p className="subtle">Das sind {quote} Prozent richtig.</p>
           <p className="subtle" style={{ fontSize: 13 }}>
@@ -1425,7 +1428,7 @@ function Exam({ settings, onBack }: { settings: Settings; onBack: () => void }) 
           {falschListe.length > 0 && (
             <>
               <div className="divider" />
-              <h3 style={{ fontSize: 16, marginBottom: 8 }}>Diese Wörter waren falsch</h3>
+              <h3 style={{ fontSize: 16, marginBottom: 8 }}>{e('examWrong')}</h3>
               <div style={{ display: 'grid', gap: 6 }}>
                 {falschListe.map((a, i) => (
                   <div key={i} className="subtle" style={{ fontSize: 14 }}>✗ {a.de}</div>
@@ -1458,7 +1461,7 @@ function Exam({ settings, onBack }: { settings: Settings; onBack: () => void }) 
       <div className="card">
         <div className="front-hint">Prüfung · Frage {pos + 1} von {fragen.length} · {f.entry.level}</div>
         <div className="front-word" style={{ marginTop: 12 }}>{f.entry.de}</div>
-        <p className="subtle" style={{ marginTop: 6 }}>Was bedeutet das?</p>
+        <p className="subtle" style={{ marginTop: 6 }}>{e('whatMeans')}</p>
         <div style={{ display: 'grid', gap: 8, marginTop: 12 }}>
           {f.optionen.map(o => {
             const istRichtig = o === (f.entry.tr[settings.native] || f.entry.de)
@@ -1481,6 +1484,7 @@ function Exam({ settings, onBack }: { settings: Settings; onBack: () => void }) 
 function Stats({ cards, settings, onBack }: {
   cards: Record<string, CardState>; settings: Settings; onBack: () => void
 }) {
+  const e = (k: ExamKey) => examText(settings.native, k)
   const all = Object.values(cards)
   const known = all.filter(c => c.interval >= 21).length
   const learning = all.filter(c => c.stage === 0 || c.interval < 21).length
@@ -1491,14 +1495,14 @@ function Stats({ cards, settings, onBack }: {
   return (
     <div className="container">
       <div className="stat-grid">
-        <div className="stat"><div className="n">{all.length}</div><div className="l">Karten gesehen</div></div>
+        <div className="stat"><div className="n">{all.length}</div><div className="l">{e('cardsSeen')}</div></div>
         <div className="stat"><div className="n">{known}</div><div className="l">gefestigt</div></div>
         <div className="stat"><div className="n">{learning}</div><div className="l">im Aufbau</div></div>
         <div className="stat"><div className="n">{dueToday}</div><div className="l">fällig in 24 h</div></div>
       </div>
 
       <div className="card" style={{ marginTop: 16 }}>
-        <h2 style={{ fontSize: 17 }}>Fortschritt pro Stufe</h2>
+        <h2 style={{ fontSize: 17 }}>{e('progressPerLevel')}</h2>
         {LEVELS.map(l => {
           const total = visible.filter(e => e.level === l).length
           const done = all.filter(c => BY_ID.get(c.entryId)?.level === l).length
