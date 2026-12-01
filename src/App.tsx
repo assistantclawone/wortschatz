@@ -26,6 +26,30 @@ import type { BackendError } from './lib/backend'
 
 /* ============================ Hilfen ============================ */
 
+/* Vier Antworten fuer den Lueckentext: das richtige Wort plus drei Ablenker
+   aus derselben Stufe. Ergebnis wird pro Karte zwischengespeichert, damit die
+   Reihenfolge beim Tippen nicht springt. */
+const GAP_CACHE = new Map<string, string[]>()
+
+function gapChoicesFor(e: Entry): string[] {
+  const key = e.id || e.de
+  const hit = GAP_CACHE.get(key)
+  if (hit) return hit
+  const pool = ALL_WORDS.filter(w => w.level === e.level && w.de !== e.de)
+  if (!pool.length) return [e.de]
+  const seed = key.split('').reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 100003, 11)
+  const picks: string[] = []
+  let i = 0
+  while (picks.length < 3 && i < 400) {
+    const cand = pool[(seed + i * 977) % pool.length].de
+    if (cand !== e.de && !picks.includes(cand)) picks.push(cand)
+    i++
+  }
+  const out = [...picks, e.de].sort((a, b) => ((seed + a.length * 17) % 13) - ((seed + b.length * 17) % 13))
+  GAP_CACHE.set(key, out)
+  return out
+}
+
 const LANGS: { code: string; name: string }[] = [
   { code: 'en', name: 'English' }, { code: 'es', name: 'Español' },
   { code: 'fr', name: 'Français' }, { code: 'it', name: 'Italiano' },
@@ -739,22 +763,10 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
     setListening(false)
   }
 
-  // Lueckentext mit vier Antworten statt freiem Tippen (Renato 01.12.2026):
-  // Im Satz kann sprachlich viel passen — ohne Auswahl ist die Aufgabe nicht loesbar.
-  const gapOptions = useMemo(() => {
-    if (!e || current.kind !== 'satz' || current.dir !== 'rec') return [] as string[]
-    const pool = ALL_WORDS.filter(w => w.level === e.level && w.de !== e.de)
-    if (!pool.length) return [] as string[]
-    const seed = (e.id || e.de).split('').reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 100003, 11)
-    const picks: string[] = []
-    let i = 0
-    while (picks.length < 3 && i < 400) {
-      const cand = pool[(seed + i * 977) % pool.length].de
-      if (cand !== e.de && !picks.includes(cand)) picks.push(cand)
-      i++
-    }
-    return [...picks, e.de].sort((a, b) => ((seed + a.length * 17) % 13) - ((seed + b.length * 17) % 13))
-  }, [e?.id, e?.level, current.kind, current.dir])
+  // Lueckentext mit vier Antworten statt freiem Tippen (Renato 01.12.2026).
+  // Bewusst KEIN Hook: oberhalb gibt es ein frühes return (leere Queue), ein Hook
+  // danach würde die Hook-Reihenfolge brechen (React #310).
+  const gapOptions = e && current.kind === 'satz' && current.dir === 'rec' ? gapChoicesFor(e) : []
 
   const pickGap = (wort: string) => {
     if (!e || revealed) return
