@@ -286,3 +286,25 @@ h3 { font-size: 16px; font-weight: 600; margin: 22px 0 8px; }
 .anki-extra { color: var(--danger); }
 .btn-danger { background: var(--warn); color: #1a0b06; }
 .btn-danger:hover { filter: brightness(1.08); }
+
+/* Aktionsleiste immer sichtbar am unteren Rand (Renato 01.12.2026).
+   Der Karteninhalt scrollt darueber, die Knoepfe bleiben jederzeit klickbar. */
+.actionbar {
+  flex: 0 0 auto;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+}
+.actionbar .gradebar { padding: 0; }
+.trainer-scroll { padding-bottom: 6px; }
+@media (max-height: 700px) {
+  .stage { align-items: flex-start; padding-top: 10px; }
+  .flashcard { padding: 22px 18px; gap: 16px; }
+  .front-word { font-size: 30px; }
+}
+@media (max-width: 420px) {
+  .actionbar { padding-left: 12px; padding-right: 12px; }
+  .gradebar.g4 { gap: 6px; }
+  .gradebar.g4 .grade { font-size: 13px; }
+}
