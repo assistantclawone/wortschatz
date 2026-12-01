@@ -293,14 +293,24 @@ h3 { font-size: 16px; font-weight: 600; margin: 22px 0 8px; }
 /* Aktionsleiste immer sichtbar am unteren Rand (Renato 01.12.2026).
    Der Karteninhalt scrollt darueber, die Knoepfe bleiben jederzeit klickbar. */
 .actionbar {
-  flex: 0 0 auto;
+  /* AnkiDroid-Prinzip (Renato 01.12.2026): Die Leiste schwebt im Vordergrund und ist
+     fest an den unteren Viewport-Rand geheftet - unabhaengig von Geraete- und
+     Tastaturhoehe. Der Inhalt darueber scrollt dahinter; .trainer-scroll haelt den
+     Platz dafuer frei. */
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: var(--bg);
   border-top: 1px solid var(--border);
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-  z-index: 30;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, .45);
+  z-index: 40;
 }
 .actionbar .gradebar { padding: 0; }
-.trainer-scroll { padding-bottom: 6px; }
+/* Platz fuer die fest geheftete Aktionsleiste, damit nichts verdeckt wird.
+   150px deckt auch das 2x2-Raster des Lueckentexts ab. */
+.trainer-scroll { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 @media (max-height: 700px) {
   .stage { align-items: flex-start; padding-top: 10px; }
   .flashcard { padding: 22px 18px; gap: 16px; }

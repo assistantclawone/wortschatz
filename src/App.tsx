@@ -468,22 +468,32 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
   const curCard: CardState | undefined = current?.card
   const curDir = current?.dir ?? 'rec'
   const curKind = current?.kind ?? 'wort'
+  // Zeigt die Karte eine Luecke? Dann ist das gesuchte Wort das Lueckenwort - NICHT
+  // der ganze Satz. Vorher galt das nur bei dir==='rec'; produktive Karten ohne
+  // Muttersprachen-Satz zeigen aber ebenfalls eine Luecke, und dort wurde "heiraten"
+  // gegen "Sie wollen im naechsten Jahr heiraten." geprueft -> immer falsch
+  // (Renato 01.12.2026).
+  const lueckeAktiv = !curEntry
+    ? false
+    : curKind === 'satz' && curEntry.sentence.includes('{{ }}') &&
+      (curDir === 'rec' || !curEntry.trSentence?.[settings.native])
+
   const checkTarget = !curEntry
     ? ''
-    : curKind === 'satz'
-      ? (curDir === 'rec'
-          ? (() => {
-              const parts = curEntry.sentence.split('{{ }}')
-              const full = curEntry.sentenceFull
-              const before = parts[0] ?? ''
-              const after = parts[1] ?? ''
-              const gap = full.slice(before.length, full.length - after.length).trim()
-              return gap || curEntry.de
-            })()
-          : curEntry.sentenceFull)
-      : curDir === 'rec'
-        ? (curEntry.tr[settings.native] ?? '')
-        : curEntry.de
+    : lueckeAktiv
+      ? (() => {
+          const parts = curEntry.sentence.split('{{ }}')
+          const full = curEntry.sentenceFull
+          const before = parts[0] ?? ''
+          const after = parts[1] ?? ''
+          const gap = full.slice(before.length, full.length - after.length).trim()
+          return gap || curEntry.de
+        })()
+      : curKind === 'satz'
+        ? curEntry.sentenceFull
+        : curDir === 'rec'
+          ? (curEntry.tr[settings.native] ?? '')
+          : curEntry.de
 
 
   // Wie stark stimmt die Eingabe mit der Lösung überein? (0..1, nur Anzeige)
@@ -769,18 +779,18 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
   // Lueckentext mit vier Antworten statt freiem Tippen (Renato 01.12.2026).
   // Bewusst KEIN Hook: oberhalb gibt es ein frühes return (leere Queue), ein Hook
   // danach würde die Hook-Reihenfolge brechen (React #310).
-  // Lueckensatz liegt vor, wenn der Prompt die Luecke '…' enthaelt. Das gilt auch
-  // fuer produktive Karten, deren Muttersprachen-Satz fehlt (Fallback auf den
-  // deutschen Satz mit Luecke) - dort ist die Aufgabe ohne Auswahl nicht loesbar.
-  const promptHasGap = typeof front === 'string' && front.includes('\u2026')
-  const gapOptions = e && current.kind === 'satz' && (current.dir === 'rec' || promptHasGap) ? gapChoicesFor(e) : []
+  // Eine Quelle der Wahrheit: lueckeAktiv (oben) entscheidet, ob die Karte eine Luecke
+  // zeigt. Daran haengen sowohl die vier Antwort-Optionen als auch checkTarget.
+  const gapOptions = e && lueckeAktiv ? gapChoicesFor(e) : []
 
   const pickGap = (wort: string) => {
     if (!e || revealed) return
     // Die Luecke im Satz ist flektiert ("Einbaukueche"), die Auswahl steht in der Grundform
     // ("die Einbaukueche"). Artikel abstreifen, dann vergleichen.
     const strip = (s: string) => normalize(s).replace(/^(der|die|das)\s+/, '').trim()
-    const ok = strip(wort) === strip(checkTarget) || normalize(wort) === normalize(checkTarget)
+    // Die richtige Option IST e.de (gapChoicesFor mischt nur Distraktoren dazu).
+    // Direkt dagegen pruefen, damit ein Fehler in checkTarget nie zu "falsch" fuehrt.
+    const ok = strip(wort) === strip(e.de) || strip(wort) === strip(checkTarget)
     // Bewusst KEIN setTyped: sonst zeigt die Loesungsansicht den ganzen Satz Zeichen
     // fuer Zeichen, obwohl nur ein Wort gewaehlt wurde (Renato 01.12.2026).
     setPickedGap(wort)
