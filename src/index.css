@@ -93,7 +93,10 @@ input, select { font-family: inherit; font-size: inherit; }
 /* ---------- Trainer ---------- */
 .trainer {
   display: flex; flex-direction: column;
-  height: 100vh; height: 100dvh; min-height: 100%;
+  /* Hoehe kommt vom Flex-Container (.app), nicht von 100dvh: mit height:100dvh
+     beginnt der Trainer unter der App-Leiste und die Actionbar faellt aus dem
+     Bild (Renato 01.12.2026; gemessen: actionbar top 667 bei Viewport 667). */
+  flex: 1; min-height: 0;
   overflow: hidden;
 }
 .trainer-top {
