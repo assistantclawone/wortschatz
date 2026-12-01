@@ -20,6 +20,8 @@ import type { ExamKey } from './lib/i18n'
 import { priceText } from './lib/i18n'
 import type { PriceKey } from './lib/i18n'
 import { fbText } from './lib/i18n'
+import { home2 } from './lib/i18n'
+import type { Home2Key } from './lib/i18n'
 import type { FbKey } from './lib/i18n'
 import { verifyCode } from './lib/codes'
 import { submitFeedback, feedbackAsText, loadFeedback } from './lib/feedback'
@@ -248,6 +250,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
   onStart: () => void
 }) {
   const h = (k: HomeKey) => homeText(settings.native, k)
+  const h2 = (k: Home2Key) => home2(settings.native, k)
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [authBusy, setAuthBusy] = useState(false)
@@ -265,8 +268,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
     <div className="container">
       <div className="card">
         <h2>{h('headline')}</h2>
-        <p className="subtle">Kein Download, kein Setup. Wort für Wort nach Häufigkeit,
-          mit Spaced Repetition wie Anki — nur einfacher.</p>
+        <p className="subtle">{h2('intro')}</p>
 
         <div className="field">
           <label>{setText(settings.native, 'nativeLang')}</label>
@@ -282,12 +284,12 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
             {(['rezeptiv', 'beides', 'produktiv'] as const).map(d => (
               <button key={d} className={`chip ${settings.direction === d ? 'on' : 'off'}`}
                 onClick={() => patch({ direction: d })}>
-                {d === 'rezeptiv' ? 'Nur verstehen' : d === 'beides' ? 'Verstehen + sprechen' : 'Nur sprechen'}
+                {d === 'rezeptiv' ? h2('dirU') : d === 'beides' ? h2('dirB') : h2('dirS')}
               </button>
             ))}
           </div>
           <p className="subtle" style={{ marginTop: 8, fontSize: 13 }}>
-            «Verstehen + sprechen» ist der empfohlene Standard: erst erkennen, dann produzieren.
+            {h2('dirHint')}
           </p>
         </div>
 
@@ -297,7 +299,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
             {[10, 20, 30, 50].map(n => (
               <button key={n} className={`chip ${(settings.targetPerDay ?? 20) === n ? 'on' : 'off'}`}
                 onClick={() => patch({ targetPerDay: n })}>
-                {n} Wörter/Tag
+                {n} {h2('perDay')}
               </button>
             ))}
           </div>

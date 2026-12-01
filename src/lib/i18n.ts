@@ -577,3 +577,24 @@ const FB_I18N: Record<string, Record<FbKey, string>> = { de: fbDe, en: fbEn, es:
 export function fbText(lang: string, k: FbKey): string {
   return (FB_I18N[lang] || fbEn)[k] || fbEn[k]
 }
+
+/* --- Startseite: Fliesstext und Auswahl ------------------------------------ */
+export type Home2Key = 'intro' | 'dirU' | 'dirB' | 'dirS' | 'dirHint' | 'perDay'
+
+const h2de: Record<Home2Key, string> = { intro: 'Kein Download, kein Setup. Wort für Wort nach Häufigkeit, mit Spaced Repetition wie Anki — nur einfacher.', dirU: 'Nur verstehen', dirB: 'Verstehen + sprechen', dirS: 'Nur sprechen', dirHint: '«Verstehen + sprechen» ist der empfohlene Standard: erst erkennen, dann produzieren.', perDay: 'Wörter/Tag' }
+const h2en: Record<Home2Key, string> = { intro: 'No download, no setup. Word by word by frequency, with spaced repetition like Anki — just simpler.', dirU: 'Understand only', dirB: 'Understand + speak', dirS: 'Speak only', dirHint: '“Understand + speak” is the recommended default: recognise first, then produce.', perDay: 'words/day' }
+const h2es: Record<Home2Key, string> = { intro: 'Sin descargas ni configuración. Palabra por palabra por frecuencia, con repetición espaciada como Anki, pero más simple.', dirU: 'Solo entender', dirB: 'Entender + hablar', dirS: 'Solo hablar', dirHint: '«Entender + hablar» es lo recomendado: primero reconocer, luego producir.', perDay: 'palabras/día' }
+const h2fr: Record<Home2Key, string> = { intro: 'Aucun téléchargement, aucune configuration. Mot après mot selon la fréquence, avec répétition espacée comme Anki — en plus simple.', dirU: 'Comprendre seulement', dirB: 'Comprendre + parler', dirS: 'Parler seulement', dirHint: '« Comprendre + parler » est la recommandation : reconnaître d\'abord, produire ensuite.', perDay: 'mots/jour' }
+const h2it: Record<Home2Key, string> = { intro: 'Nessun download, nessuna configurazione. Parola per parola per frequenza, con ripetizione spaziata come Anki — ma più semplice.', dirU: 'Solo capire', dirB: 'Capire + parlare', dirS: 'Solo parlare', dirHint: '«Capire + parlare» è lo standard consigliato: prima riconoscere, poi produrre.', perDay: 'parole/giorno' }
+const h2pt: Record<Home2Key, string> = { intro: 'Sem download, sem configuração. Palavra a palavra por frequência, com repetição espaçada como o Anki — mas mais simples.', dirU: 'Só compreender', dirB: 'Compreender + falar', dirS: 'Só falar', dirHint: '«Compreender + falar» é o padrão recomendado: primeiro reconhecer, depois produzir.', perDay: 'palavras/dia' }
+const h2tr: Record<Home2Key, string> = { intro: 'İndirme yok, kurulum yok. Sıklığa göre kelime kelime, Anki gibi aralıklı tekrar — sadece daha basit.', dirU: 'Sadece anlama', dirB: 'Anlama + konuşma', dirS: 'Sadece konuşma', dirHint: '«Anlama + konuşma» önerilen standarttır: önce tanı, sonra üret.', perDay: 'kelime/gün' }
+const h2ar: Record<Home2Key, string> = { intro: 'بدون تنزيل أو إعداد. كلمة بكلمة حسب التكرار، مع التكرار المتباعد مثل أنكي — لكن أبسط.', dirU: 'الفهم فقط', dirB: 'فهم + تحدث', dirS: 'التحدث فقط', dirHint: '«فهم + تحدث» هو الخيار الموصى به: التعرف أولاً ثم الإنتاج.', perDay: 'كلمة/يوم' }
+const h2ru: Record<Home2Key, string> = { intro: 'Без загрузки и настроек. Слово за словом по частоте, с интервальным повторением как в Anki — только проще.', dirU: 'Только понимание', dirB: 'Понимание + речь', dirS: 'Только речь', dirHint: '«Понимание + речь» — рекомендуемый вариант: сначала узнавание, затем продукция.', perDay: 'слов/день' }
+const h2pl: Record<Home2Key, string> = { intro: 'Bez pobierania i konfiguracji. Słowo po słowie według częstotliwości, z powtórkami jak w Anki — tylko prościej.', dirU: 'Tylko rozumieć', dirB: 'Rozumieć + mówić', dirS: 'Tylko mówić', dirHint: '«Rozumieć + mówić» to zalecany standard: najpierw rozpoznawanie, potem produkcja.', perDay: 'słów/dzień' }
+const h2uk: Record<Home2Key, string> = { intro: 'Без завантажень і налаштувань. Слово за словом за частотою, з інтервальним повторенням як в Anki — лише простіше.', dirU: 'Лише розуміння', dirB: 'Розуміння + мовлення', dirS: 'Лише мовлення', dirHint: '«Розуміння + мовлення» — рекомендований варіант: спершу впізнавання, потім продукція.', perDay: 'слів/день' }
+
+const HOME2: Record<string, Record<Home2Key, string>> = { de: h2de, en: h2en, es: h2es, fr: h2fr, it: h2it, pt: h2pt, tr: h2tr, ar: h2ar, ru: h2ru, pl: h2pl, uk: h2uk }
+
+export function home2(lang: string, k: Home2Key): string {
+  return (HOME2[lang] || h2en)[k] || h2en[k]
+}
