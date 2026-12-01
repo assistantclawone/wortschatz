@@ -620,8 +620,17 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
         ? (e.tr[nativeLang] ?? e.de)
         : (e.trSentence?.[nativeLang] ?? e.sentence.replace('{{ }}', '…')))
 
+  // Loesungsseite (Renato 01.12.2026: "die Uebersetzung stimmt nicht"). Bei rezeptiven
+  // Satzkarten war back = e.sentenceFull, also nochmal der deutsche Satz, der schon im
+  // Prompt stand. Richtig ist die Uebersetzung in die Muttersprache; fehlt sie in den
+  // Daten, bleibt der deutsche Satz als ehrlicher Fallback.
   const back = current.dir === 'rec'
-    ? (current.kind === 'wort' ? (e.tr[nativeLang] ?? '—') : e.sentenceFull)
+    ? (current.kind === 'wort'
+        ? (e.tr[nativeLang] ?? '—')
+        // Satzuebersetzungen existieren in den Daten nicht (trSentence kommt in keiner
+        // Wortliste vor). Statt den deutschen Satz zu wiederholen, der schon im Prompt
+        // steht, zeigen wir die Uebersetzung des gesuchten Wortes (Renato 01.12.2026).
+        : (e.trSentence?.[nativeLang] ?? e.tr[nativeLang] ?? e.sentenceFull))
     : (current.kind === 'wort' ? e.de : e.sentenceFull)
 
   const grade = (rating: Rating) => {
