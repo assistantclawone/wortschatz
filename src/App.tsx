@@ -267,7 +267,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
           mit Spaced Repetition wie Anki — nur einfacher.</p>
 
         <div className="field">
-          <label>Meine Muttersprache</label>
+          <label>{setText(settings.native, 'nativeLang')}</label>
           <select className="select" value={settings.native}
             onChange={e => patch({ native: e.target.value })}>
             {LANGS.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
@@ -275,7 +275,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
         </div>
 
         <div className="field">
-          <label>Was möchtest du lernen?</label>
+          <label>{h('whatLearn')}</label>
           <div className="chips">
             {(['rezeptiv', 'beides', 'produktiv'] as const).map(d => (
               <button key={d} className={`chip ${settings.direction === d ? 'on' : 'off'}`}
@@ -290,7 +290,7 @@ function Setup({ settings, patch, user, setUser, setCards, onStart }: {
         </div>
 
         <div className="field">
-          <label>Mein Lernplan</label>
+          <label>{h('myPlan')}</label>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
             {[10, 20, 30, 50].map(n => (
               <button key={n} className={`chip ${(settings.targetPerDay ?? 20) === n ? 'on' : 'off'}`}
