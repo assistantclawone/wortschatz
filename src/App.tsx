@@ -53,7 +53,11 @@ function gapChoicesFor(e: Entry): string[] {
   const art = wortart(e.de)
   // Bevorzugt gleiche Wortart - sonst ist die Auswahl nicht pruefbar, sondern Raterei.
   const gleich = alle.filter(w => wortart(w.de) === art)
-  const pool = gleich.length >= 3 ? gleich : alle
+  // Zu wenige Kandidaten derselben Wortart (z.B. nur 7 Adjektive in A2): dann lieber
+  // GAR KEINE Auswahl als Ablenker mit falscher Wortart. Die Karte faellt automatisch
+  // auf freie Texteingabe zurueck (OpenClaw-Entscheid 01.12.2026).
+  if (gleich.length < 3) return []
+  const pool = gleich
   if (!pool.length) return [e.de]
   const seed = key.split('').reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 100003, 11)
   const picks: string[] = []
