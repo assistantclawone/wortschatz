@@ -277,8 +277,6 @@ const setTr: Record<SetKey, string> = {
   redeemCode: 'Kod kullan', accountBackup: 'Hesap ve yedek', feedbackReport: 'Geri bildirim ve hata bildir', save: 'Kaydet',
 }
 
-const SETTINGS_I18N: Record<string, Record<SetKey, string>> = {
-
 const setAr: Record<SetKey, string> = {
   settingsTitle: 'الإعدادات', nativeLang: 'اللغة الأم', explainIn: 'الشروحات بـ',
   autoNative: 'تلقائي (اللغة الأم)', german: 'الألمانية',
