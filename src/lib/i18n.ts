@@ -222,8 +222,138 @@ const setEs: Record<SetKey, string> = {
   redeemCode: 'Canjear código', accountBackup: 'Cuenta y copia', feedbackReport: 'Comentarios e informar errores', save: 'Guardar',
 }
 
+
+const setIt: Record<SetKey, string> = {
+  settingsTitle: 'Impostazioni', nativeLang: 'Lingua madre', explainIn: 'Spiegazioni in',
+  autoNative: 'Automatico (lingua madre)', german: 'Tedesco',
+  grading: 'Valutazione', simpleGrade: 'Semplice (giusto/sbagliato)', advancedGrade: 'Avanzata (4 livelli)',
+  cardType: 'Tipo di carta', onlyWords: 'Solo parole', onlySentences: 'Solo frasi', both: 'Entrambi',
+  direction: 'Direzione di apprendimento', onlyUnderstand: 'Solo capire', understandSpeak: 'Capire + parlare', onlySpeak: 'Solo parlare',
+  order: 'Ordine', byFrequency: 'Per frequenza', mixed: 'Misto',
+  lifeAreas: 'Ambiti di vita', region: 'Regione', everydayLanguage: 'Lingua quotidiana',
+  slang: 'Gergo', slangHint: 'Lingua colloquiale di CH, AT e DE',
+  vulgar: 'Espressioni volgari', vulgarHint: 'Disattivate per impostazione predefinita',
+  operation: 'Comandi', textInput: 'Scrittura', textInputHint: 'Scrivi la risposta — solo indizio, valuti tu',
+  readAloud: 'Lettura ad alta voce', readAloudHint: 'Attiva la voce (pulsante ▶ su ogni carta)',
+  autoRead: 'Quando leggere automaticamente?', onlyButton: 'Solo con pulsante', afterInput: 'Dopo la scrittura', afterSolution: 'Dopo la soluzione',
+  timer: 'Cronometro', timerHint: 'Mostra il tempo per carta', darkTheme: 'Tema scuro', darkHint: 'Chiaro o scuro',
+  newPerDay: 'Nuove carte al giorno', reviewsPerDay: 'Ripassi al giorno', reviewsHint: 'Standard 120 — evita arretrati',
+  redeemCode: 'Riscatta codice', accountBackup: 'Account e backup', feedbackReport: 'Commenti e segnalazioni', save: 'Salva',
+}
+
+const setPt: Record<SetKey, string> = {
+  settingsTitle: 'Definições', nativeLang: 'Língua materna', explainIn: 'Explicações em',
+  autoNative: 'Automático (língua materna)', german: 'Alemão',
+  grading: 'Avaliação', simpleGrade: 'Simples (certo/errado)', advancedGrade: 'Avançada (4 níveis)',
+  cardType: 'Tipo de cartão', onlyWords: 'Só palavras', onlySentences: 'Só frases', both: 'Ambos',
+  direction: 'Direção de aprendizagem', onlyUnderstand: 'Só compreender', understandSpeak: 'Compreender + falar', onlySpeak: 'Só falar',
+  order: 'Ordem', byFrequency: 'Por frequência', mixed: 'Misturado',
+  lifeAreas: 'Áreas da vida', region: 'Região', everydayLanguage: 'Língua do dia a dia',
+  slang: 'Gíria', slangHint: 'Língua coloquial de CH, AT e DE',
+  vulgar: 'Expressões vulgares', vulgarHint: 'Desativadas por padrão',
+  operation: 'Controlos', textInput: 'Escrita', textInputHint: 'Escreve a resposta — só dica, avalias tu',
+  readAloud: 'Ler em voz alta', readAloudHint: 'Ativar voz (botão ▶ em cada cartão)',
+  autoRead: 'Quando ler automaticamente?', onlyButton: 'Só com botão', afterInput: 'Após escrever', afterSolution: 'Após a solução',
+  timer: 'Cronómetro', timerHint: 'Mostrar tempo por cartão', darkTheme: 'Tema escuro', darkHint: 'Claro ou escuro',
+  newPerDay: 'Cartões novos por dia', reviewsPerDay: 'Revisões por dia', reviewsHint: 'Padrão 120 — evita atrasos',
+  redeemCode: 'Resgatar código', accountBackup: 'Conta e cópia', feedbackReport: 'Comentários e erros', save: 'Guardar',
+}
+
+const setTr: Record<SetKey, string> = {
+  settingsTitle: 'Ayarlar', nativeLang: 'Ana dil', explainIn: 'Açıklamalar',
+  autoNative: 'Otomatik (ana dil)', german: 'Almanca',
+  grading: 'Değerlendirme', simpleGrade: 'Basit (doğru/yanlış)', advancedGrade: 'Gelişmiş (4 seviye)',
+  cardType: 'Kart türü', onlyWords: 'Sadece kelimeler', onlySentences: 'Sadece cümleler', both: 'İkisi',
+  direction: 'Öğrenme yönü', onlyUnderstand: 'Sadece anlama', understandSpeak: 'Anlama + konuşma', onlySpeak: 'Sadece konuşma',
+  order: 'Sıra', byFrequency: 'Sıklığa göre', mixed: 'Karışık',
+  lifeAreas: 'Yaşam alanları', region: 'Bölge', everydayLanguage: 'Günlük dil',
+  slang: 'Argo', slangHint: 'CH, AT ve DE günlük dili',
+  vulgar: 'Kaba ifadeler', vulgarHint: 'Varsayılan olarak kapalı',
+  operation: 'Kontroller', textInput: 'Yazma', textInputHint: 'Cevabı yaz — sadece ipucu, değerlendirme sende',
+  readAloud: 'Sesli okuma', readAloudHint: 'Sesi aç (her kartta ▶ düğmesi)',
+  autoRead: 'Ne zaman otomatik okunsun?', onlyButton: 'Sadece düğmeyle', afterInput: 'Yazdıktan sonra', afterSolution: 'Çözümden sonra',
+  timer: 'Zamanlayıcı', timerHint: 'Kart başına süreyi göster', darkTheme: 'Koyu tema', darkHint: 'Açık veya koyu',
+  newPerDay: 'Günlük yeni kart', reviewsPerDay: 'Günlük tekrar', reviewsHint: 'Varsayılan 120 — birikmeyi önler',
+  redeemCode: 'Kod kullan', accountBackup: 'Hesap ve yedek', feedbackReport: 'Geri bildirim ve hata bildir', save: 'Kaydet',
+}
+
 const SETTINGS_I18N: Record<string, Record<SetKey, string>> = {
-  de: setDe, en: setEn, es: setEs,
+
+const setAr: Record<SetKey, string> = {
+  settingsTitle: 'الإعدادات', nativeLang: 'اللغة الأم', explainIn: 'الشروحات بـ',
+  autoNative: 'تلقائي (اللغة الأم)', german: 'الألمانية',
+  grading: 'التقييم', simpleGrade: 'بسيط (صحيح/خطأ)', advancedGrade: 'متقدم (4 مستويات)',
+  cardType: 'نوع البطاقة', onlyWords: 'كلمات فقط', onlySentences: 'جمل فقط', both: 'كلاهما',
+  direction: 'اتجاه التعلم', onlyUnderstand: 'الفهم فقط', understandSpeak: 'فهم + تحدث', onlySpeak: 'التحدث فقط',
+  order: 'الترتيب', byFrequency: 'حسب التكرار', mixed: 'مختلط',
+  lifeAreas: 'مجالات الحياة', region: 'المنطقة', everydayLanguage: 'اللغة اليومية',
+  slang: 'العامية', slangHint: 'لغة عامية من سويسرا والنمسا وألمانيا',
+  vulgar: 'عبارات نابية', vulgarHint: 'مطفأة افتراضياً',
+  operation: 'التحكم', textInput: 'الكتابة', textInputHint: 'اكتب الإجابة — مجرد تلميح، التقييم لك',
+  readAloud: 'القراءة بصوت عال', readAloudHint: 'تفعيل الصوت (زر ▶ على كل بطاقة)',
+  autoRead: 'متى تُقرأ تلقائياً؟', onlyButton: 'بالزر فقط', afterInput: 'بعد الكتابة', afterSolution: 'بعد الحل',
+  timer: 'المؤقت', timerHint: 'إظهار الوقت لكل بطاقة', darkTheme: 'تصميم داكن', darkHint: 'فاتح أو داكن',
+  newPerDay: 'بطاقات جديدة يومياً', reviewsPerDay: 'مراجعات يومياً', reviewsHint: 'الافتراضي 120 — يمنع التراكم',
+  redeemCode: 'استبدال رمز', accountBackup: 'الحساب والنسخ', feedbackReport: 'ملاحظات وإبلاغ عن أخطاء', save: 'حفظ',
+}
+
+const setRu: Record<SetKey, string> = {
+  settingsTitle: 'Настройки', nativeLang: 'Родной язык', explainIn: 'Объяснения на',
+  autoNative: 'Автоматически (родной язык)', german: 'Немецкий',
+  grading: 'Оценка', simpleGrade: 'Простая (верно/неверно)', advancedGrade: 'Расширенная (4 уровня)',
+  cardType: 'Тип карточки', onlyWords: 'Только слова', onlySentences: 'Только предложения', both: 'Оба',
+  direction: 'Направление обучения', onlyUnderstand: 'Только понимание', understandSpeak: 'Понимание + речь', onlySpeak: 'Только речь',
+  order: 'Порядок', byFrequency: 'По частоте', mixed: 'Смешанный',
+  lifeAreas: 'Сферы жизни', region: 'Регион', everydayLanguage: 'Бытовая речь',
+  slang: 'Сленг', slangHint: 'Разговорная речь CH, AT и DE',
+  vulgar: 'Грубые выражения', vulgarHint: 'По умолчанию выключено',
+  operation: 'Управление', textInput: 'Ввод текста', textInputHint: 'Введите ответ — только подсказка, оценка за вами',
+  readAloud: 'Озвучивание', readAloudHint: 'Включить речь (кнопка ▶ на карточке)',
+  autoRead: 'Когда читать автоматически?', onlyButton: 'Только по кнопке', afterInput: 'После ввода', afterSolution: 'После решения',
+  timer: 'Таймер', timerHint: 'Показывать время на карточку', darkTheme: 'Тёмная тема', darkHint: 'Светлая или тёмная',
+  newPerDay: 'Новых карточек в день', reviewsPerDay: 'Повторений в день', reviewsHint: 'По умолчанию 120 — без завала',
+  redeemCode: 'Активировать код', accountBackup: 'Аккаунт и резервная копия', feedbackReport: 'Отзывы и ошибки', save: 'Сохранить',
+}
+
+const setPl: Record<SetKey, string> = {
+  settingsTitle: 'Ustawienia', nativeLang: 'Język ojczysty', explainIn: 'Wyjaśnienia w',
+  autoNative: 'Automatycznie (język ojczysty)', german: 'Niemiecki',
+  grading: 'Ocena', simpleGrade: 'Prosta (dobrze/źle)', advancedGrade: 'Rozszerzona (4 poziomy)',
+  cardType: 'Typ karty', onlyWords: 'Tylko słowa', onlySentences: 'Tylko zdania', both: 'Oba',
+  direction: 'Kierunek nauki', onlyUnderstand: 'Tylko rozumieć', understandSpeak: 'Rozumieć + mówić', onlySpeak: 'Tylko mówić',
+  order: 'Kolejność', byFrequency: 'Według częstotliwości', mixed: 'Mieszana',
+  lifeAreas: 'Obszary życia', region: 'Region', everydayLanguage: 'Język codzienny',
+  slang: 'Slang', slangHint: 'Mowa potoczna CH, AT i DE',
+  vulgar: 'Wyrażenia wulgarne', vulgarHint: 'Domyślnie wyłączone',
+  operation: 'Sterowanie', textInput: 'Pisanie', textInputHint: 'Wpisz odpowiedź — tylko podpowiedź, oceniasz sam',
+  readAloud: 'Czytanie na głos', readAloudHint: 'Włącz mowę (przycisk ▶ na karcie)',
+  autoRead: 'Kiedy czytać automatycznie?', onlyButton: 'Tylko przyciskiem', afterInput: 'Po wpisaniu', afterSolution: 'Po rozwiązaniu',
+  timer: 'Czasomierz', timerHint: 'Pokazuj czas na kartę', darkTheme: 'Ciemny motyw', darkHint: 'Jasny lub ciemny',
+  newPerDay: 'Nowe karty dziennie', reviewsPerDay: 'Powtórki dziennie', reviewsHint: 'Domyślnie 120 — bez zaległości',
+  redeemCode: 'Zrealizuj kod', accountBackup: 'Konto i kopia', feedbackReport: 'Opinie i błędy', save: 'Zapisz',
+}
+
+const setUk: Record<SetKey, string> = {
+  settingsTitle: 'Налаштування', nativeLang: 'Рідна мова', explainIn: 'Пояснення мовою',
+  autoNative: 'Автоматично (рідна мова)', german: 'Німецька',
+  grading: 'Оцінювання', simpleGrade: 'Просте (правильно/неправильно)', advancedGrade: 'Розширене (4 рівні)',
+  cardType: 'Тип картки', onlyWords: 'Лише слова', onlySentences: 'Лише речення', both: 'Обидва',
+  direction: 'Напрям навчання', onlyUnderstand: 'Лише розуміння', understandSpeak: 'Розуміння + мовлення', onlySpeak: 'Лише мовлення',
+  order: 'Порядок', byFrequency: 'За частотою', mixed: 'Змішаний',
+  lifeAreas: 'Сфери життя', region: 'Регіон', everydayLanguage: 'Побутова мова',
+  slang: 'Сленг', slangHint: 'Розмовна мова CH, AT і DE',
+  vulgar: 'Грубі вирази', vulgarHint: 'Вимкнено за замовчуванням',
+  operation: 'Керування', textInput: 'Введення', textInputHint: 'Введи відповідь — лише підказка, оцінюєш ти',
+  readAloud: 'Озвучення', readAloudHint: 'Увімкнути мовлення (кнопка ▶ на картці)',
+  autoRead: 'Коли читати автоматично?', onlyButton: 'Лише кнопкою', afterInput: 'Після введення', afterSolution: 'Після рішення',
+  timer: 'Таймер', timerHint: 'Показувати час на картку', darkTheme: 'Темна тема', darkHint: 'Світла або темна',
+  newPerDay: 'Нових карток на день', reviewsPerDay: 'Повторень на день', reviewsHint: 'Стандарт 120 — без завалів',
+  redeemCode: 'Активувати код', accountBackup: 'Акаунт і резервна копія', feedbackReport: 'Відгуки та помилки', save: 'Зберегти',
+}
+
+const SETTINGS_I18N: Record<string, Record<SetKey, string>> = {
+  de: setDe, en: setEn, es: setEs, it: setIt, pt: setPt, tr: setTr,
+  ar: setAr, ru: setRu, pl: setPl, uk: setUk,
 }
 
 export function setText(lang: string, k: SetKey): string {
