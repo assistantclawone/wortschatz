@@ -14,6 +14,7 @@ import {
 import type { User, DailyCounter } from './lib/storage'
 import { ALL_WORDS, BY_ID, LEVELS, levelIndex } from './data'
 import { useT, setText } from './lib/i18n'
+import { verifyCode } from './lib/codes'
 import { submitFeedback, feedbackAsText, loadFeedback } from './lib/feedback'
 import { isAdmin, createCodes, listCodes, extendCode, setCodeStatus, createOrg, orgOverview, codesAsText } from './lib/admin'
 import {
@@ -151,6 +152,16 @@ export function App() {
   // persist
   useEffect(() => { if (ready) saveSettings(settings) }, [settings, ready])
   useEffect(() => { if (ready) saveCards(cards) }, [cards, ready])
+  // Signierten Zugangscode beim Start wiederherstellen (offline, ohne Konto).
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('ws_entitlement')
+      if (!raw) return
+      const p = JSON.parse(raw) as { exp?: string }
+      if (p.exp && new Date(p.exp) >= new Date()) setSettings(s => ({ ...s, maxLevel: 'C2' }))
+      else localStorage.removeItem('ws_entitlement')
+    } catch { /* ignorieren */ }
+  }, [ready])
   useEffect(() => { if (ready) saveDaily(daily) }, [daily, ready])
 
   if (!ready) return <div className="app" />
@@ -1931,7 +1942,19 @@ function SettingsView({ settings, patch, user, setUser, onBack }: {
           onClick={async () => {
             setCodeBusy(true); setCodeMsg('')
             try {
-              const r = await redeemCode(codeInput.trim())
+              const txt = codeInput.trim()
+              // 1) Signierter Code (offline geprueft, kein Backend noetig)
+              const local = await verifyCode(txt)
+              if (local) {
+                localStorage.setItem('ws_entitlement', JSON.stringify(local))
+                patch({ maxLevel: 'C2' })
+                setCodeMsg(`Code eingelöst — Zugang bis ${new Date(local.exp).toLocaleDateString('de-CH')}.`)
+                setCodeInput('')
+                setCodeBusy(false)
+                return
+              }
+              // 2) Sonst Server-Code (Supabase), falls konfiguriert
+              const r = await redeemCode(txt)
               setCodeMsg(r.ok
                 ? `Code eingelöst — Zugang bis ${r.validUntil ? new Date(r.validUntil).toLocaleDateString('de-CH') : 'unbegrenzt'}.`
                 : errorText(r.error ?? 'network'))
