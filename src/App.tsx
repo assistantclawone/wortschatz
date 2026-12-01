@@ -424,6 +424,9 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
   const [revealed, setRevealed] = useState(false)
   const [typed, setTyped] = useState('')
   const [hint, setHint] = useState<null | boolean>(null)
+  // Bei Klick auf eine Luecken-Option: kein Zeichen-Diff, sondern klares Urteil
+  // (Renato 01.12.2026). setTyped wuerde den ganzen Satz farbig vergleichen.
+  const [pickedGap, setPickedGap] = useState<string | null>(null)
   const [audioNudged, setAudioNudged] = useState(false)
   const [levelHits, setLevelHits] = useState(0)
   const [fbOpen, setFbOpen] = useState(false)
@@ -539,7 +542,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
 
 
   useEffect(() => {
-    setRevealed(false); setTyped(''); setHint(null); setTypoClose(false); setMatchScore(0)
+    setRevealed(false); setTyped(''); setHint(null); setTypoClose(false); setMatchScore(0); setPickedGap(null)
     setAudioNudged(false)
     if (current) {
       setStartedAt(Date.now())
@@ -778,7 +781,9 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
     // ("die Einbaukueche"). Artikel abstreifen, dann vergleichen.
     const strip = (s: string) => normalize(s).replace(/^(der|die|das)\s+/, '').trim()
     const ok = strip(wort) === strip(checkTarget) || normalize(wort) === normalize(checkTarget)
-    setTyped(wort)
+    // Bewusst KEIN setTyped: sonst zeigt die Loesungsansicht den ganzen Satz Zeichen
+    // fuer Zeichen, obwohl nur ein Wort gewaehlt wurde (Renato 01.12.2026).
+    setPickedGap(wort)
     setHint(ok)
     setTypoClose(false)
     setRevealed(true)
@@ -904,19 +909,7 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
             <button className="icon-btn play-btn" title="Vorlesen" onClick={() => speak(current.entry.de, true)}>▶</button>
           </div>
 
-          {!revealed && inputActive && current.kind === 'satz' && (current.dir === 'rec' || promptHasGap) && (
-            <div style={{ display: 'grid', gap: 8 }}>
-              <p className="subtle" style={{ fontSize: 13, margin: 0 }}>Welches Wort passt in die Lücke?</p>
-              {gapOptions.map(w => (
-                <button key={w} className="btn btn-secondary btn-block" style={{ textAlign: 'left' }}
-                  onClick={() => pickGap(w)}>
-                  {w}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {!revealed && inputActive && !(current.kind === 'satz' && current.dir === 'rec') && (
+          {!revealed && inputActive && gapOptions.length === 0 && (
             <>
             <input className={`answer-input ${hint === true ? 'correct' : hint === false ? 'wrong' : ''}`}
               autoFocus value={typed}
@@ -939,7 +932,12 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
           {revealed && (
             <>
               <div className="divider" />
-              {hint !== null && (
+              {pickedGap && (
+                <div className={`gap-verdict ${hint ? 'ok' : 'bad'}`}>
+                  {hint ? '✓ Richtig' : `✗ Leider falsch — richtig ist „${e.de}"`}
+                </div>
+              )}
+              {hint !== null && !pickedGap && (
                 <div>
                   {/* Anki-Darstellung (Renato 19.10.2026): Zeichen für Zeichen.
                       Kein Urteil, kein Prozentbalken — nur die Gegenüberstellung. */}
@@ -1009,12 +1007,19 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
       {/* Aktionsleiste: immer buendig am unteren Bildschirmrand (Renato 01.12.2026).
           Der Inhalt darueber scrollt unabhaengig, die Knoepfe bleiben erreichbar. */}
       <div className="actionbar">
-        {!revealed && !hoeren && !inputActive && (
+        {!revealed && !hoeren && gapOptions.length > 0 && (
+          <div className="gapbar">
+            {gapOptions.map(w => (
+              <button key={w} className="gap-opt" onClick={() => pickGap(w)}>{w}</button>
+            ))}
+          </div>
+        )}
+        {!revealed && !hoeren && gapOptions.length === 0 && !inputActive && (
           <button className="btn btn-primary btn-block" onClick={reveal}>
             Antwort zeigen
           </button>
         )}
-        {!revealed && !hoeren && inputActive && !(current.kind === 'satz' && current.dir === 'rec') && (
+        {!revealed && !hoeren && inputActive && gapOptions.length === 0 && (
           <button className="btn btn-primary btn-block" onClick={checkTyped} disabled={!typed.trim()}>
             Prüfen
           </button>
@@ -1207,8 +1212,12 @@ function buildQueue(settings: Settings, cards: Record<string, CardState>, daily:
       const c = knownEntries.has(e.id) ? cards[id] : undefined
       if (c) {
         if (isDue(c, now)) due.push({ entry: e, card: c, dir, kind })
-      } else if (dir === 'rec' && kind === 'wort') {
-        fresh.push({ entry: e, card: makeCard(e.id, 'rec', 'wort'), dir, kind })
+      } else if (dir === 'rec' && (kind === 'wort' || kind === 'satz')) {
+        // Satzkarten (Vorgabe 37): bei "Beides" erst, wenn das Wort schon eine Karte hat;
+        // bei "Nur Saetze" sofort - sonst bleibt die Warteschlange leer (Renato 01.12.2026).
+        const hatWortkarte = Boolean(cards[cardId(e.id, 'rec', 'wort')] || cards[cardId(e.id, 'prod', 'wort')])
+        if (kind === 'satz' && settings.cardTypes !== 'satz' && !hatWortkarte) continue
+        fresh.push({ entry: e, card: makeCard(e.id, dir, kind), dir, kind })
       }
     }
   }
