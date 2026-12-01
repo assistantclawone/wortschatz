@@ -1060,7 +1060,15 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
               )}
               {current.dir === 'rec' && (
                 <div className="subtle" style={{ fontSize: 13 }}>
-                  {e.meaningTr?.[((settings as any).explainLang && (settings as any).explainLang !== 'auto') ? (settings as any).explainLang : settings.native] || e.meaning}
+                  {(() => {
+                    const lang = ((settings as any).explainLang && (settings as any).explainLang !== 'auto')
+                      ? (settings as any).explainLang : settings.native
+                    // A1-Erklaerungen sind neu erzeugt und geprueft; A2 wird gerade neu
+                    // generiert (das alte Feld war verschoben) — bis dahin nur Deutsch.
+                    const mt = e.level === 'A1' ? e.meaningTr?.[lang] : undefined
+                    if (lang === 'de') return e.meaning
+                    return mt || ''
+                  })()}
                 </div>
               )}
             </>
