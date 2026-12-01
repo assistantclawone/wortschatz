@@ -758,7 +758,10 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
 
   const pickGap = (wort: string) => {
     if (!e || revealed) return
-    const ok = normalize(wort) === normalize(e.de)
+    // Die Luecke im Satz ist flektiert ("Einbaukueche"), die Auswahl steht in der Grundform
+    // ("die Einbaukueche"). Artikel abstreifen, dann vergleichen.
+    const strip = (s: string) => normalize(s).replace(/^(der|die|das)\s+/, '').trim()
+    const ok = strip(wort) === strip(checkTarget) || normalize(wort) === normalize(checkTarget)
     setTyped(wort)
     setHint(ok)
     setTypoClose(false)
