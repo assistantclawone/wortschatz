@@ -1537,9 +1537,9 @@ function Stats({ cards, settings, onBack }: {
 /** Preisseite: Free-Stufe, Pro-Abo pro Sprache, Berufsfeld-Pakete, B2B.
  *  Vorgaben N (64–74): kein Scheinkauf, keine Fake-Verknappung, A1+A2 bleiben gratis. */
 function PricingView({ settings, user, onBack }: {
-  const pr = (k: PriceKey) => priceText(settings.native, k)
   settings: Settings; user: User | null; onBack: () => void
 }) {
+  const pr = (k: PriceKey) => priceText(settings.native, k)
   const [tab, setTab] = useState<'privat' | 'firma'>('privat')
   const [openPack, setOpenPack] = useState<string | null>(null)
   const [seats, setSeats] = useState(10)
