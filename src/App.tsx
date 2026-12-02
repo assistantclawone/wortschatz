@@ -1063,9 +1063,8 @@ function Trainer({ settings, patch, cards, setCards, daily, setDaily, onExit }: 
                   {(() => {
                     const lang = ((settings as any).explainLang && (settings as any).explainLang !== 'auto')
                       ? (settings as any).explainLang : settings.native
-                    // A1-Erklaerungen sind neu erzeugt und geprueft; A2 wird gerade neu
-                    // generiert (das alte Feld war verschoben) — bis dahin nur Deutsch.
-                    const mt = e.level === 'A1' ? e.meaningTr?.[lang] : undefined
+                    // Erklaerungen sind fuer A1 und A2 neu erzeugt und geprueft (02.12.2026).
+                    const mt = e.meaningTr?.[lang]
                     if (lang === 'de') return e.meaning
                     return mt || ''
                   })()}
